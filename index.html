@@ -38,15 +38,15 @@
 
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #15162b;
-      --panel: rgba(22, 33, 62, 0.95);
-      --panel-soft: rgba(15, 15, 35, 0.8);
-      --text: #e8e8f3;
-      --muted: rgba(232, 232, 243, 0.7);
-      --accent: #48bb78;
-      --accent-2: #667eea;
-      --outline: rgba(255,255,255,0.12);
+      color-scheme: light;
+      --bg: var(--theme-bg);
+      --panel: var(--theme-panel);
+      --panel-soft: var(--theme-soft);
+      --text: var(--theme-ink);
+      --muted: var(--theme-muted);
+      --accent: var(--theme-accent);
+      --accent-2: var(--theme-accent);
+      --outline: var(--theme-line);
     }
 
     * { box-sizing: border-box; }
@@ -71,8 +71,8 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      background: rgba(15, 15, 35, 0.92);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: var(--theme-soft);
+      border-bottom: 1px solid var(--theme-line);
       backdrop-filter: blur(10px);
     }
 
@@ -100,7 +100,7 @@
 
     .privacy-link {
       font-size: 13px;
-      color: #cfd6ff;
+      color: var(--theme-accent);
       text-decoration: none;
       border-bottom: 1px dashed rgba(207, 214, 255, 0.35);
       white-space: nowrap;
@@ -108,11 +108,11 @@
 
     .lang-select {
       padding: 8px 10px;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid var(--theme-line);
       border-radius: 10px;
       font-size: 13px;
-      background: rgba(15, 15, 35, 0.9);
-      color: #fff;
+      background: var(--theme-soft);
+      color: var(--theme-ink);
       max-width: 210px;
     }
 
@@ -128,8 +128,8 @@
       padding: 28px;
       border-radius: 18px;
       background: linear-gradient(135deg, rgba(102, 126, 234, 0.18), rgba(72, 187, 120, 0.12));
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--theme-line);
+      box-shadow: var(--theme-shadow);
       margin-bottom: 26px;
     }
 
@@ -158,8 +158,8 @@
       gap: 6px;
       padding: 6px 10px;
       border-radius: 999px;
-      background: rgba(15, 15, 35, 0.7);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--theme-soft);
+      border: 1px solid var(--theme-line);
       font-size: 12px;
       font-weight: 800;
     }
@@ -198,8 +198,8 @@
       padding: 16px;
       border-radius: 16px;
       background: var(--panel);
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--theme-line);
+      box-shadow: var(--theme-shadow);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
       min-height: 280px;
     }
@@ -219,20 +219,20 @@
       gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.16);
+      border: 1px solid var(--theme-line);
       font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       width: fit-content;
-      background: rgba(15, 15, 35, 0.6);
+      background: var(--theme-soft);
     }
 
     .tool-card img {
       width: 100%;
       border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.08);
-      background: #0b0b18;
+      border: 1px solid var(--theme-line);
+      background: var(--theme-soft);
       aspect-ratio: 16 / 9;
       object-fit: cover;
     }
@@ -258,7 +258,7 @@
       border-radius: 10px;
       font-size: 13px;
       font-weight: 900;
-      background: rgba(102, 126, 234, 0.18);
+      background: var(--theme-accent-soft);
       border: 1px solid rgba(102, 126, 234, 0.35);
     }
 
@@ -267,14 +267,14 @@
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: #ffd8df;
+      color: var(--theme-error);
     }
 
     .footer {
       margin-top: 32px;
       text-align: center;
       font-size: 12px;
-      color: rgba(255,255,255,0.55);
+      color: var(--theme-muted);
       padding: 0 12px 26px;
     }
 
@@ -285,9 +285,10 @@
       .tool-card { min-height: 260px; }
     }
   </style>
+  <link rel="stylesheet" href="/shared/theme.css">
 </head>
 
-<body>
+<body class="home-page">
   <div class="privacy-banner" role="note">
     <div class="brand">
       <img class="brand-logo" src="/logo.png" alt="DocDeskew logo">
@@ -330,6 +331,14 @@
         <h3 data-i18n="tool.deskew.title">Free Document Scan</h3>
         <p data-i18n="tool.deskew.desc">Fix skew and perspective from a photo. Export clean scans as PNG, JPG, or PDF.</p>
         <img src="/deskew/demo.png" alt="Document deskew preview" loading="lazy">
+        <span class="tool-cta" data-i18n="tool.open">Open tool</span>
+      </a>
+
+      <a class="tool-card" href="/image/compress/">
+        <span class="tool-tag" data-i18n="tag.image">Image</span>
+        <h3 data-i18n="compress.title">Image Compressor</h3>
+        <p data-i18n="compress.desc">Crop an image, compress it to a file size limit, and compare the result. Your image stays in your browser.</p>
+        <img src="/apps/image/image-compress/demo.jpg" alt="Original and compressed images with their file sizes" loading="lazy">
         <span class="tool-cta" data-i18n="tool.open">Open tool</span>
       </a>
 

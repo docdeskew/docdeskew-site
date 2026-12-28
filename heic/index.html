@@ -38,14 +38,14 @@
 
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #15162b;
-      --panel: rgba(22, 33, 62, 0.95);
-      --panel-soft: rgba(15, 15, 35, 0.8);
-      --text: #e8e8f3;
-      --muted: rgba(232, 232, 243, 0.7);
-      --outline: rgba(255,255,255,0.12);
-      --accent: #48bb78;
+      color-scheme: light;
+      --bg: var(--theme-bg);
+      --panel: var(--theme-panel);
+      --panel-soft: var(--theme-soft);
+      --text: var(--theme-ink);
+      --muted: var(--theme-muted);
+      --outline: var(--theme-line);
+      --accent: var(--theme-accent);
     }
 
     * { box-sizing: border-box; }
@@ -70,8 +70,8 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      background: rgba(15, 15, 35, 0.92);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: var(--theme-soft);
+      border-bottom: 1px solid var(--theme-line);
       backdrop-filter: blur(10px);
     }
 
@@ -100,7 +100,7 @@
     .nav-link,
     .privacy-link {
       font-size: 13px;
-      color: #cfd6ff;
+      color: var(--theme-accent);
       text-decoration: none;
       border-bottom: 1px dashed rgba(207, 214, 255, 0.35);
       white-space: nowrap;
@@ -108,11 +108,11 @@
 
     .lang-select {
       padding: 8px 10px;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid var(--theme-line);
       border-radius: 10px;
       font-size: 13px;
-      background: rgba(15, 15, 35, 0.9);
-      color: #fff;
+      background: var(--theme-soft);
+      color: var(--theme-ink);
       max-width: 210px;
     }
 
@@ -128,8 +128,8 @@
       padding: 20px 24px;
       border-radius: 18px;
       background: var(--panel);
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--theme-line);
+      box-shadow: var(--theme-shadow);
       margin-bottom: 20px;
     }
 
@@ -149,8 +149,8 @@
       gap: 6px;
       padding: 6px 10px;
       border-radius: 999px;
-      background: rgba(15, 15, 35, 0.7);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--theme-soft);
+      border: 1px solid var(--theme-line);
       font-size: 12px;
       font-weight: 800;
     }
@@ -166,8 +166,8 @@
       background: var(--panel);
       border-radius: 16px;
       padding: 16px;
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--theme-line);
+      box-shadow: var(--theme-shadow);
     }
 
     .panel h2 {
@@ -195,8 +195,8 @@
       gap: 8px;
       padding: 22px;
       border-radius: 14px;
-      border: 2px dashed rgba(255,255,255,0.16);
-      background: rgba(15, 15, 35, 0.6);
+      border: 2px dashed var(--theme-line);
+      background: var(--theme-soft);
       text-align: center;
       cursor: pointer;
       transition: border-color 0.18s ease, background 0.18s ease;
@@ -249,15 +249,15 @@
       gap: 6px;
       padding: 8px;
       border-radius: 12px;
-      background: rgba(15, 15, 35, 0.6);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: var(--theme-soft);
+      border: 1px solid var(--theme-line);
     }
 
     .file-thumb {
       width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 10px;
-      background: #0b0b18;
+      background: var(--theme-soft);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -300,9 +300,9 @@
     select {
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(15, 15, 35, 0.9);
-      color: #fff;
+      border: 1px solid var(--theme-line);
+      background: var(--theme-soft);
+      color: var(--theme-ink);
       font-size: 13px;
     }
 
@@ -328,16 +328,16 @@
     .btn {
       padding: 10px 14px;
       border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid var(--theme-line);
       font-size: 13px;
       font-weight: 900;
       cursor: pointer;
-      color: #fff;
-      background: rgba(255,255,255,0.08);
+      color: var(--theme-ink);
+      background: var(--theme-soft);
     }
 
     .btn.primary {
-      background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+      background: var(--theme-accent); color: #fff;
       border-color: rgba(72, 187, 120, 0.45);
     }
 
@@ -372,14 +372,14 @@
       gap: 8px;
       padding: 10px;
       border-radius: 12px;
-      background: rgba(15, 15, 35, 0.6);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: var(--theme-soft);
+      border: 1px solid var(--theme-line);
     }
 
     .result-item img {
       width: 100%;
       border-radius: 8px;
-      background: #0b0b18;
+      background: var(--theme-soft);
       aspect-ratio: 4 / 3;
       object-fit: contain;
     }
@@ -406,10 +406,10 @@
       padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid rgba(102, 126, 234, 0.35);
-      background: rgba(102, 126, 234, 0.18);
+      background: var(--theme-accent-soft);
       font-weight: 800;
       font-size: 12px;
-      color: #fff;
+      color: var(--theme-ink);
       cursor: pointer;
       text-decoration: none;
     }
@@ -418,7 +418,7 @@
       margin-top: 28px;
       text-align: center;
       font-size: 12px;
-      color: rgba(255,255,255,0.55);
+      color: var(--theme-muted);
       padding: 0 12px 26px;
     }
 
@@ -442,7 +442,7 @@
       gap: 12px;
       padding: 18px 20px;
       border-radius: 14px;
-      background: rgba(15, 15, 35, 0.85);
+      background: var(--theme-soft);
       border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
     }
@@ -467,6 +467,7 @@
       .actions { flex-direction: column; }
     }
   </style>
+  <link rel="stylesheet" href="/shared/theme.css">
 </head>
 
 <body>

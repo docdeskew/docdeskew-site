@@ -1,0 +1,7 @@
+/* Shared starter styles for new tools; legacy app appearance is intentionally preserved. */
+:root{color-scheme:light dark;font-family:system-ui,sans-serif;line-height:1.5}
+body{margin:0;background:Canvas;color:CanvasText}
+header{display:flex;justify-content:space-between;padding:1rem 1.5rem;border-bottom:1px solid GrayText}
+main{max-width:64rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+a{color:LinkText}input,button,select{font:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid Highlight;outline-offset:3px}
+label{display:block;margin:1rem 0 .4rem}

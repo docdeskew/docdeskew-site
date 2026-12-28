@@ -103,8 +103,8 @@
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       margin: 0;
       padding: 0;
-      background: #1a1a2e;
-      color: #eee;
+      background: var(--theme-bg);
+      color: var(--theme-ink);
     }
 
     a { color: inherit; }
@@ -118,13 +118,13 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      background: rgba(15, 15, 35, 0.92);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: var(--theme-soft);
+      border-bottom: 1px solid var(--theme-line);
       backdrop-filter: blur(10px);
     }
 
     .privacy-banner strong {
-      color: #fff;
+      color: var(--theme-ink);
       font-weight: 800;
     }
 
@@ -158,7 +158,7 @@
       align-items: center;
       min-width: 0;
       font-size: 13px;
-      color: #d7d7e6;
+      color: var(--theme-muted);
       line-height: 1.25;
     }
 
@@ -168,9 +168,9 @@
       gap: 8px;
       padding: 6px 10px;
       border-radius: 999px;
-      background: rgba(233, 69, 96, 0.18);
+      background: #fce9ef;
       border: 1px solid rgba(233, 69, 96, 0.25);
-      color: #ffd8df;
+      color: var(--theme-error);
       white-space: nowrap;
       font-weight: 700;
       font-size: 12px;
@@ -185,21 +185,21 @@
 
     .privacy-link {
       font-size: 13px;
-      color: #cfd6ff;
+      color: var(--theme-accent);
       text-decoration: none;
       border-bottom: 1px dashed rgba(207, 214, 255, 0.35);
       white-space: nowrap;
     }
 
-    .privacy-link:hover { color: #fff; }
+    .privacy-link:hover { color: var(--theme-ink); }
 
     .lang-select {
       padding: 8px 10px;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid var(--theme-line);
       border-radius: 10px;
       font-size: 13px;
-      background: rgba(15, 15, 35, 0.9);
-      color: #fff;
+      background: var(--theme-soft);
+      color: var(--theme-ink);
       max-width: 210px;
     }
 
@@ -211,14 +211,14 @@
 
     h1 {
       text-align: center;
-      color: #fff;
+      color: var(--theme-ink);
       margin: 14px 0 8px;
       letter-spacing: 0.2px;
     }
 
     .subtitle {
       text-align: center;
-      color: rgba(255,255,255,0.65);
+      color: var(--theme-muted);
       margin: 0 0 18px;
       font-size: 14px;
     }
@@ -231,31 +231,31 @@
 
     #status {
       padding: 10px 14px;
-      background: rgba(15, 15, 35, 0.9);
+      background: var(--theme-soft);
       border-radius: 10px;
-      color: #c9c9d8;
+      color: var(--theme-muted);
       border-left: 4px solid #667eea;
     }
 
     #status:empty { display: none; }
 
-    #status.loading { border-left-color: #f6ad55; color: #ffd2a0; }
-    #status.success { border-left-color: #48bb78; color: #bff3d4; }
-    #status.error { border-left-color: #f56565; color: #ffd0d0; }
+    #status.loading { border-left-color: #f6ad55; color: #875117; }
+    #status.success { border-left-color: #48bb78; color: var(--theme-success); }
+    #status.error { border-left-color: #f56565; color: var(--theme-error); }
 
     .howto {
       width: 100%;
-      background: rgba(15, 52, 96, 0.75);
+      background: var(--theme-accent-soft);
       border-radius: 10px;
-      border-left: 4px solid rgba(233, 69, 96, 0.85);
+      border-inline-start: 4px solid var(--theme-accent);
       padding: 10px 14px;
-      color: #e3e3f0;
+      color: var(--theme-ink);
       overflow: hidden;
     }
 
     .howto-title {
       font-weight: 900;
-      color: #ffd8df;
+      color: var(--theme-hover);
       font-size: 12px;
       letter-spacing: 0.4px;
       text-transform: uppercase;
@@ -276,9 +276,9 @@
       justify-content: center;
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(15, 15, 35, 0.55);
-      border: 1px solid rgba(255,255,255,0.10);
-      color: #fff;
+      background: var(--theme-soft);
+      border: 1px solid var(--theme-line);
+      color: var(--theme-ink);
       font-weight: 900;
       font-size: 13px;
       white-space: nowrap;
@@ -290,15 +290,15 @@
       width: 20px;
       height: 20px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.10);
+      background: var(--theme-soft);
+      border: 1px solid var(--theme-line);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
       flex: 0 0 auto;
     }
 
     .howto-sep::before {
       content: '›';
-      color: rgba(255,255,255,0.70);
+      color: var(--theme-muted);
       font-weight: 900;
       font-size: 18px;
       line-height: 1;
@@ -313,11 +313,11 @@
     }
 
     .controls {
-      background: #16213e;
+      background: var(--theme-panel);
       padding: 16px;
       border-radius: 12px;
       margin-bottom: 18px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      box-shadow: var(--theme-shadow);
     }
 
     .primary-row {
@@ -331,11 +331,11 @@
     input[type="file"],
     select {
       padding: 10px 12px;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid var(--theme-line);
       border-radius: 10px;
       font-size: 14px;
-      background: #0f0f23;
-      color: #fff;
+      background: var(--theme-soft);
+      color: var(--theme-ink);
     }
 
     /* Custom file picker (more consistent on iOS than styling native file input) */
@@ -358,9 +358,9 @@
       justify-content: center;
       padding: 10px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(15, 15, 35, 0.9);
-      color: #fff;
+      border: 1px solid var(--theme-line);
+      background: var(--theme-soft);
+      color: var(--theme-ink);
       font-weight: 900;
       cursor: pointer;
       user-select: none;
@@ -373,7 +373,7 @@
     .file-name {
       flex: 1 1 260px;
       min-width: 140px;
-      color: rgba(255,255,255,0.78);
+      color: var(--theme-muted);
       font-size: 13px;
       line-height: 1.25;
       white-space: nowrap;
@@ -389,7 +389,7 @@
 
     button {
       padding: 12px 18px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: var(--theme-accent);
       color: white;
       border: none;
       border-radius: 10px;
@@ -406,18 +406,19 @@
     }
 
     button:disabled {
-      background: #444;
+      background: var(--theme-soft);
+      color: var(--theme-muted);
       cursor: not-allowed;
       transform: none;
       box-shadow: none;
     }
 
     button.secondary {
-      background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+      background: var(--theme-soft); color: var(--theme-ink);
     }
 
     button.success {
-      background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+      background: var(--theme-accent); color: #fff;
     }
 
     .canvas-container {
@@ -433,10 +434,10 @@
       flex: 1 1 640px;
       min-width: 320px;
       text-align: center;
-      background: #16213e;
+      background: var(--theme-panel);
       padding: 16px;
       border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      box-shadow: var(--theme-shadow);
     }
 
     .canvas-header {
@@ -450,7 +451,7 @@
 
     .canvas-header h3 {
       margin: 0;
-      color: #fff;
+      color: var(--theme-ink);
       font-size: 15px;
       font-weight: 800;
     }
@@ -471,7 +472,7 @@
       cursor: crosshair;
     }
 
-    canvas { border-radius: 10px; background: #000; max-width: 100%; height: auto; }
+    canvas { border-radius: 10px; background: var(--theme-soft); max-width: 100%; height: auto; }
 
     #outputCanvas {
       max-width: 100%;
@@ -489,7 +490,7 @@
       cursor: move;
       transform: translate(-50%, -50%);
       border: 2px solid white;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      box-shadow: var(--theme-shadow);
       z-index: 100;
       transition: transform 0.1s;
     }
@@ -500,7 +501,7 @@
     .control-point.grid { background: #63b3ed; width: 12px; height: 12px; }
     .control-point.dragging {
       transform: translate(-50%, -50%) scale(1.35);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      box-shadow: var(--theme-shadow);
     }
 
     .preview-overlay {
@@ -533,9 +534,9 @@
       gap: 12px;
       padding: 18px 20px;
       border-radius: 14px;
-      background: rgba(15, 15, 35, 0.85);
+      background: var(--theme-soft);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--theme-shadow);
     }
 
     .spinner {
@@ -556,10 +557,10 @@
       transform: translateX(-50%);
       padding: 10px 14px;
       border-radius: 999px;
-      background: rgba(15, 15, 35, 0.92);
-      border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
-      color: #fff;
+      background: var(--theme-soft);
+      border: 1px solid var(--theme-line);
+      box-shadow: var(--theme-shadow);
+      color: var(--theme-ink);
       font-weight: 800;
       font-size: 13px;
       opacity: 0;
@@ -575,7 +576,7 @@
       margin: 14px auto 28px;
       padding: 0 20px;
       text-align: center;
-      color: rgba(255,255,255,0.55);
+      color: var(--theme-muted);
       font-size: 12px;
     }
 
@@ -604,9 +605,9 @@
       max-height: min(78vh, 760px);
       overflow: auto;
       border-radius: 14px;
-      background: rgba(22, 33, 62, 0.98);
-      border: 1px solid rgba(255,255,255,0.10);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      background: var(--theme-panel);
+      border: 1px solid var(--theme-line);
+      box-shadow: var(--theme-shadow);
       padding: 16px;
     }
 
@@ -616,7 +617,7 @@
       justify-content: space-between;
       gap: 10px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid var(--theme-line);
       margin-bottom: 10px;
     }
 
@@ -624,13 +625,13 @@
       margin: 0;
       font-size: 16px;
       font-weight: 900;
-      color: #fff;
+      color: var(--theme-ink);
     }
 
     .modal-close {
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(15, 15, 35, 0.65);
-      color: #fff;
+      border: 1px solid var(--theme-line);
+      background: var(--theme-soft);
+      color: var(--theme-ink);
       border-radius: 10px;
       width: 38px;
       height: 38px;
@@ -644,13 +645,13 @@
     .modal-close:hover { filter: brightness(1.1); }
 
     .modal-body {
-      color: rgba(255,255,255,0.82);
+      color: var(--theme-muted);
       line-height: 1.55;
       font-size: 14px;
     }
 
     .modal-body h3 {
-      color: #fff;
+      color: var(--theme-ink);
       margin: 14px 0 8px;
       font-size: 14px;
       font-weight: 900;
@@ -701,6 +702,7 @@
     }
 
   </style>
+  <link rel="stylesheet" href="/shared/theme.css">
 </head>
 
 <body>
@@ -735,12 +737,12 @@
     <h1 data-i18n="app.title">Free Document Scan</h1>
     <p class="subtitle" data-i18n="app.subtitle">Turn your photo into an A4 document image or PDF.</p>
     <div class="details" style="margin: 12px 0 0;">
-      <p style="margin: 0; color: rgba(232, 232, 243, 0.78); line-height: 1.6;">
+      <p style="margin: 0; color: var(--theme-ink); line-height: 1.6;">
         Free deskew scan document from photo. Fix skew &amp; perspective, auto-detect corners, and export a clean scan as PNG/JPG/PDF — no data transfer to servers.
       </p>
-      <p style="margin: 8px 0 0; color: rgba(232, 232, 243, 0.65); line-height: 1.6; font-size: 13px;">
-        Need to deskew a scanned PDF? Convert pages via <a href="../pdf/to-image/" style="color:#cfd6ff; border-bottom: 1px dashed rgba(207, 214, 255, 0.35);">PDF to Image</a>,
-        then merge back with <a href="../pdf/merge/" style="color:#cfd6ff; border-bottom: 1px dashed rgba(207, 214, 255, 0.35);">Merge PDFs</a>.
+      <p style="margin: 8px 0 0; color: var(--theme-muted); line-height: 1.6; font-size: 13px;">
+        Need to deskew a scanned PDF? Convert pages via <a href="../pdf/to-image/" style="color:var(--theme-accent); border-bottom: 1px dashed rgba(207, 214, 255, 0.35);">PDF to Image</a>,
+        then merge back with <a href="../pdf/merge/" style="color:var(--theme-accent); border-bottom: 1px dashed rgba(207, 214, 255, 0.35);">Merge PDFs</a>.
       </p>
     </div>
 
