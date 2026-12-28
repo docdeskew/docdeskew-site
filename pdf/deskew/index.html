@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deskew PDF Online – Straighten Scanned PDF Pages Free | DocDeskew</title>
+  <meta name="description" content="Automatically deskew a multi-page PDF in your browser. Preview the corrected scans, adjust each angle and download one straightened PDF. No upload or sign-up.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="alternate" hreflang="en" href="https://docdeskew.com/pdf/deskew/?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://docdeskew.com/pdf/deskew/?lang=ja">
+  <link rel="alternate" hreflang="zh-Hans" href="https://docdeskew.com/pdf/deskew/?lang=zh-hans">
+  <link rel="alternate" hreflang="zh-Hant" href="https://docdeskew.com/pdf/deskew/?lang=zh-hant">
+  <link rel="alternate" hreflang="es" href="https://docdeskew.com/pdf/deskew/?lang=es">
+  <link rel="alternate" hreflang="ko" href="https://docdeskew.com/pdf/deskew/?lang=ko">
+  <link rel="alternate" hreflang="ru" href="https://docdeskew.com/pdf/deskew/?lang=ru">
+  <link rel="alternate" hreflang="ar" href="https://docdeskew.com/pdf/deskew/?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://docdeskew.com/pdf/deskew/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DocDeskew">
+  <meta property="og:url" content="https://docdeskew.com/pdf/deskew/">
+  <meta property="og:title" content="Deskew PDF Online – Straighten Scanned PDF Pages Free | DocDeskew">
+  <meta property="og:description" content="Automatically deskew a multi-page PDF in your browser. Preview the corrected scans, adjust each angle and download one straightened PDF. No upload or sign-up.">
+  <meta property="og:image" content="https://docdeskew.com/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Deskew PDF Online – Straighten Scanned PDF Pages Free | DocDeskew">
+  <meta name="twitter:description" content="Automatically deskew a multi-page PDF in your browser. Preview the corrected scans, adjust each angle and download one straightened PDF. No upload or sign-up.">
+  <meta name="twitter:image" content="https://docdeskew.com/logo.png">
+  <script>// GitHub Pages serves the same HTML for all ?lang= variants. Emit a single
+// canonical from the registered URLs, independent of cookies or browser locale.
+(() => {
+  const variants = new Map(Array.from(
+    document.querySelectorAll('link[hreflang]'),
+    link => [link.hreflang.toLowerCase(), link.href]
+  ));
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  const defaultTitle = document.title;
+  const description = document.querySelector('meta[name="description"]');
+  const defaultDescription = description.content;
+
+  function syncUrl() {
+    const requested = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+    canonical.href = variants.get(requested) || variants.get('x-default');
+    document.querySelector('meta[property="og:url"]').content = canonical.href;
+  }
+  syncUrl();
+  document.head.append(canonical);
+
+  window.updatePageMetadata = lang => {
+    syncUrl();
+    const heading = document.querySelector('h1');
+    const intro = heading.nextElementSibling;
+    const guide = document.querySelector('.tool-guide');
+    if (guide) {
+      const translations = JSON.parse(guide.querySelector('script').textContent);
+      const [title, text] = translations[lang] || translations.en;
+      guide.querySelector('h2').textContent = title;
+      guide.querySelector('p').textContent = text;
+    }
+    document.title = lang === 'en' ? defaultTitle : heading.textContent.trim() + ' | DocDeskew';
+    description.content = lang !== 'en' && intro?.matches('p') ? intro.textContent.trim() : defaultDescription;
+    for (const meta of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) {
+      meta.content = document.title;
+    }
+    for (const meta of document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]')) {
+      meta.content = description.content;
+    }
+    for (const link of document.querySelectorAll('a.tool-card, .tool-guide a, a[data-i18n="nav.home"], a.brand')) {
+      const target = new URL(link.href);
+      if (lang === 'en') target.searchParams.delete('lang');
+      else target.searchParams.set('lang', lang);
+      link.setAttribute('href', target.pathname + target.search + target.hash);
+    }
+  };
+})();
+</script>
+  <link rel="stylesheet" href="/shared/app.css">
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="/apps/pdf/pdf-deskew/app.css">
+</head>
+<body>
+  <header class="privacy-banner">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.png" alt="">DocDeskew</a>
+    <div class="header-controls top-actions">
+      <label class="visually-hidden" for="languageSelect" data-i18n="compress.language">Language</label>
+      <select id="languageSelect" class="lang-select">
+        <option value="en" lang="en">English</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="zh-hans" lang="zh-Hans">简体中文</option>
+        <option value="zh-hant" lang="zh-Hant">繁體中文</option>
+        <option value="es" lang="es">Español</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="ru" lang="ru">Русский</option>
+        <option value="ar" lang="ar">العربية</option>
+      </select>
+      <a href="/privacy.html" class="privacy-link" data-i18n="compress.privacy">Privacy</a>
+    </div>
+  </header>
+  <main>
+    <h1 data-i18n="straight.title">Deskew PDF Online</h1>
+    <p class="intro" data-i18n="straight.desc">Automatically straighten scanned PDF pages. Fine-tune each angle and download one PDF without uploading your file.</p>
+
+    <div class="panel">
+      <div id="picker">
+        <input type="file" id="pdfInput" accept=".pdf,application/pdf" class="visually-hidden">
+        <label id="dropZone" for="pdfInput">
+          <span class="example" aria-hidden="true">
+            <span class="sheet tilted"></span><span class="arrow">→</span><span class="sheet"></span>
+          </span>
+          <span class="btn primary" data-i18n="straight.choose">Choose PDF</span>
+          <span data-i18n="pdfimage.upload.hint">Drag &amp; drop or click to select</span>
+        </label>
+      </div>
+      <div id="session" hidden>
+        <div class="row">
+          <p id="status" role="status"></p>
+          <button id="clear" data-i18n="pdfimage.action.clear">Clear</button>
+        </div>
+        <progress id="progress" hidden></progress>
+        <fieldset id="editor" hidden>
+          <div>
+            <div class="navigation">
+              <button id="previous" aria-label="Previous page">‹</button>
+              <select id="pages" aria-label="Page"></select>
+              <button id="next" aria-label="Next page">›</button>
+            </div>
+            <div class="stage">
+              <canvas id="preview"></canvas>
+            </div>
+          </div>
+          <div class="adjustments">
+            <div class="row">
+              <label for="angle" data-i18n="straight.angle">Correction angle</label>
+              <output id="degrees" for="angle" dir="ltr"></output>
+            </div>
+            <input id="angle" type="range" min="-15" max="15" step="0.1" value="0" dir="ltr">
+            <div class="row" dir="ltr">
+              <button id="minus">−0.1°</button>
+              <button id="plus">+0.1°</button>
+            </div>
+            <p id="detection"></p>
+            <div class="row">
+              <button id="auto" data-i18n="straight.auto">Restore auto</button>
+              <button id="reset" data-i18n="straight.reset">Reset to 0°</button>
+            </div>
+            <label><input type="checkbox" id="original"> <span data-i18n="compress.original">Original</span></label>
+            <label><input type="checkbox" id="grid"> <span data-i18n="straight.grid">Alignment grid</span></label>
+            <button class="btn primary" id="export" data-i18n="straight.export">Download PDF</button>
+          </div>
+        </fieldset>
+      </div>
+      <p id="error" role="alert"></p>
+    </div>
+    <aside class="tool-guide">
+      <h2>How to straighten a scanned PDF</h2>
+      <p>Choose a multi-page PDF. Check the text against the grid and adjust individual pages by 0.1° up to ±15°. Blank or unclear pages start at 0°. The content scales to fit the page. Corrected pages with annotations become images, so text and links on those pages lose interactivity.</p>
+      <div><a href="/deskew/" data-i18n="tool.deskew.title">Deskew Document Photos</a> <a href="/pdf/split/" data-i18n="tool.pdfSplit.title">Split PDFs</a> <a href="/pdf/merge/" data-i18n="tool.pdfMerge.title">Merge PDFs</a></div>
+      <script type="application/json">{"en": ["How to straighten a scanned PDF", "Choose a multi-page PDF. Check the text against the grid and adjust individual pages by 0.1° up to ±15°. Blank or unclear pages start at 0°. The content scales to fit the page. Corrected pages with annotations become images, so text and links on those pages lose interactivity."], "ja": ["スキャンした PDF の傾きを直すには", "PDF を選択し、文字と補助線を比べます。各ページを ±15° まで 0.1° 刻みで調整できます。空白や判定できないページは 0° のままです。内容はページ内に収まるよう縮小されます。注釈のあるページを補正すると画像になり、文字選択やリンクは使えません。"], "zh-hans": ["如何校正扫描 PDF 的倾斜页面？", "选择多页 PDF，对照网格检查文字是否水平。每页可按 0.1° 微调，范围为 ±15°。空白页或无法判断的页面默认保持 0°。旋转后内容会缩小以保留边角。带批注的页面纠偏后会转为图片，该页文字无法选取，链接无法点击。"], "zh-hant": ["如何校正掃描 PDF 的歪斜頁面？", "選擇多頁 PDF，對照格線檢查文字。每頁可在 ±15° 內以 0.1° 微調。空白或無法判斷的頁面預設為 0°。旋轉後內容會縮小以保留邊角。有註解的頁面校正後會轉成圖片，該頁文字無法選取，連結無法點選。"], "es": ["Cómo enderezar un PDF escaneado", "Elige el PDF y compara el texto con la cuadrícula. Ajusta cada página en pasos de 0,1° hasta ±15°. Las páginas en blanco o dudosas empiezan en 0°. El contenido se reduce para caber. Las páginas corregidas con anotaciones se convierten en imágenes sin texto seleccionable ni enlaces activos."], "ko": ["스캔한 PDF를 바로잡는 방법", "PDF를 선택하고 격자에 맞춰 페이지마다 ±15° 범위에서 0.1°씩 조절하세요. 빈 페이지나 감지하기 어려운 페이지는 0°로 시작합니다. 내용이 잘리지 않도록 축소합니다. 주석이 있는 페이지를 보정하면 이미지로 변환되어 텍스트 선택과 링크 사용이 불가능합니다."], "ru": ["Как выровнять скан PDF", "Выберите PDF и проверьте строки по сетке. Настройте угол каждой страницы с шагом 0,1° до ±15°. Для пустых и неясных страниц задано 0°. Содержимое уменьшается до размера листа. Исправленные страницы с аннотациями становятся изображениями без выделения текста и активных ссылок."], "ar": ["كيفية تصحيح ميل ملف PDF ممسوح ضوئيًا", "اختر الملف وقارن النص بالشبكة. عدّل كل صفحة بخطوات 0.1° حتى ±15°. تبدأ الصفحات الفارغة أو غير الواضحة عند 0°. يُصغّر المحتوى ليلائم الصفحة. تتحول الصفحات المصححة التي تتضمن تعليقات إلى صور دون نص قابل للتحديد أو روابط نشطة."]}</script>
+    </aside>
+  </main>
+  <script src="/assets/pdf.min.js"></script>
+  <script src="/assets/pdf-lib.min.js"></script>
+  <script src="/assets/common.packed.js"></script>
+  <script src="/assets/pdf-deskew.packed.js"></script>
+</body>
+</html>
