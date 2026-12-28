@@ -80,6 +80,25 @@ main input:not([type="file"], [type="radio"], [type="checkbox"], [type="range"])
 .status.success { color: var(--theme-success); }
 .status.error { color: var(--theme-error); }
 
+.tool-guide {
+  margin: 2rem auto 1rem;
+  max-width: 76ch;
+  border-top: 1px solid var(--theme-line);
+  padding-block: 1.25rem;
+  text-align: start;
+  color: var(--theme-ink);
+  overflow-wrap: anywhere;
+}
+.tool-guide h2 { font-size: 1.125rem; margin: 0; }
+.tool-guide p { margin: .6rem 0; color: var(--theme-muted); line-height: 1.6; }
+.tool-guide div { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.tool-guide a {
+  padding-block: .5rem;
+  color: var(--theme-accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tool-card { transition: none; }
   .home-page .tool-card:hover { transform: none; }

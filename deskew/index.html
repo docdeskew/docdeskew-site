@@ -4,98 +4,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Free deskew scan document from photo: fix skew & perspective, auto-detect page corners, and download a clean A4 scan as PNG/JPG/PDF — 100% free, no data transfer to servers." />
-  <meta name="keywords" content="scan from photo, free document scan, online document scanner, perspective correction, photo to scan, A4 scan, no upload, local processing, 文書 傾き 補正 無料, ドキュメント スキャン 補正, 免费 文档 去倾斜, 透视 校正 在线, escanear documento online, corrección de perspectiva documento, تصحيح منظور المستند, выпрямить документ онлайн, 문서 기울기 보정" />
-  <meta name="robots" content="index,follow" />
+  <title>Deskew Images Online – Straighten Document Photos | DocDeskew</title>
+  <meta name="description" content="Auto-detect page corners, correct perspective and straighten a tilted document photo. Adjust corners by hand and save as JPG, PNG or PDF without uploading.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="icon" type="image/png" href="/logo.png">
   <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="alternate" hreflang="en" href="https://docdeskew.com/deskew/?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://docdeskew.com/deskew/?lang=ja">
+  <link rel="alternate" hreflang="zh-Hans" href="https://docdeskew.com/deskew/?lang=zh-hans">
+  <link rel="alternate" hreflang="zh-Hant" href="https://docdeskew.com/deskew/?lang=zh-hant">
+  <link rel="alternate" hreflang="es" href="https://docdeskew.com/deskew/?lang=es">
+  <link rel="alternate" hreflang="ko" href="https://docdeskew.com/deskew/?lang=ko">
+  <link rel="alternate" hreflang="ru" href="https://docdeskew.com/deskew/?lang=ru">
+  <link rel="alternate" hreflang="ar" href="https://docdeskew.com/deskew/?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://docdeskew.com/deskew/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DocDeskew">
+  <meta property="og:url" content="https://docdeskew.com/deskew/">
+  <meta property="og:title" content="Deskew Images Online – Straighten Document Photos | DocDeskew">
+  <meta property="og:description" content="Auto-detect page corners, correct perspective and straighten a tilted document photo. Adjust corners by hand and save as JPG, PNG or PDF without uploading.">
+  <meta property="og:image" content="https://docdeskew.com/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Deskew Images Online – Straighten Document Photos | DocDeskew">
+  <meta name="twitter:description" content="Auto-detect page corners, correct perspective and straighten a tilted document photo. Adjust corners by hand and save as JPG, PNG or PDF without uploading.">
+  <meta name="twitter:image" content="https://docdeskew.com/logo.png">
+  <script>// GitHub Pages serves the same HTML for all ?lang= variants. Emit a single
+// canonical from the registered URLs, independent of cookies or browser locale.
+(() => {
+  const variants = new Map(Array.from(
+    document.querySelectorAll('link[hreflang]'),
+    link => [link.hreflang.toLowerCase(), link.href]
+  ));
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  const defaultTitle = document.title;
+  const description = document.querySelector('meta[name="description"]');
+  const defaultDescription = description.content;
 
-  <link rel="canonical" href="https://docdeskew.com/deskew/" />
-  <link rel="alternate" hreflang="en" href="https://docdeskew.com/deskew/?lang=en" />
-  <link rel="alternate" hreflang="ja" href="https://docdeskew.com/deskew/?lang=ja" />
-  <link rel="alternate" hreflang="zh-Hans" href="https://docdeskew.com/deskew/?lang=zh-hans" />
-  <link rel="alternate" hreflang="zh-Hant" href="https://docdeskew.com/deskew/?lang=zh-hant" />
-  <link rel="alternate" hreflang="es" href="https://docdeskew.com/deskew/?lang=es" />
-  <link rel="alternate" hreflang="ko" href="https://docdeskew.com/deskew/?lang=ko" />
-  <link rel="alternate" hreflang="ru" href="https://docdeskew.com/deskew/?lang=ru" />
-  <link rel="alternate" hreflang="ar" href="https://docdeskew.com/deskew/?lang=ar" />
-  <link rel="alternate" hreflang="x-default" href="https://docdeskew.com/deskew/" />
+  function syncUrl() {
+    const requested = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+    canonical.href = variants.get(requested) || variants.get('x-default');
+    document.querySelector('meta[property="og:url"]').content = canonical.href;
+  }
+  syncUrl();
+  document.head.append(canonical);
 
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="DocDeskew" />
-  <meta property="og:title" content="Free Deskew Scan Document | DocDeskew" />
-  <meta property="og:description" content="Free deskew scan document from photo: fix skew & perspective, auto-detect page corners, and download a clean A4 scan (PNG/JPG/PDF). No data transfer to servers." />
-  <meta property="og:url" content="https://docdeskew.com/deskew/" />
-  <meta property="og:image" content="https://docdeskew.com/logo.png" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="ja_JP" />
-  <meta property="og:locale:alternate" content="zh_CN" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Free Deskew Scan Document | DocDeskew" />
-  <meta name="twitter:description" content="Free deskew scan document from photo: fix skew & perspective, auto-detect page corners, and download a clean A4 scan (PNG/JPG/PDF). No data transfer to servers." />
-  <meta name="twitter:image" content="https://docdeskew.com/logo.png" />
-
-  <meta name="theme-color" content="#1a1a2e" />
-  <title>Free Deskew Scan Document | DocDeskew</title>
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "DocDeskew",
-      "url": "https://docdeskew.com/deskew/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All",
-      "description": "Scan from photo: fix skew & perspective, auto-detect page corners, and download a clean A4 scan locally in your browser.",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "inLanguage": ["en", "ja", "zh-Hans", "zh-Hant", "es", "ko", "ru", "ar"]
+  window.updatePageMetadata = lang => {
+    syncUrl();
+    const heading = document.querySelector('h1');
+    const intro = heading.nextElementSibling;
+    const guide = document.querySelector('.tool-guide');
+    if (guide) {
+      const translations = JSON.parse(guide.querySelector('script').textContent);
+      const [title, text] = translations[lang] || translations.en;
+      guide.querySelector('h2').textContent = title;
+      guide.querySelector('p').textContent = text;
     }
-  </script>
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      "name": "Free deskew scan document",
-      "description": "Deskew and scan a document from a photo in your browser (no data transfer to servers).",
-      "url": "https://docdeskew.com/deskew/",
-      "inLanguage": "en",
-      "totalTime": "PT1M",
-      "tool": "Web browser",
-      "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Upload", "text": "Upload a document photo (or take a photo on your phone)." },
-        { "@type": "HowToStep", "position": 2, "name": "Adjust", "text": "Auto-detect corners or drag points to match the paper edges." },
-        { "@type": "HowToStep", "position": 3, "name": "Download", "text": "Press Start and download the result as PNG, JPG, or PDF." }
-      ]
+    document.title = lang === 'en' ? defaultTitle : heading.textContent.trim() + ' | DocDeskew';
+    description.content = lang !== 'en' && intro?.matches('p') ? intro.textContent.trim() : defaultDescription;
+    for (const meta of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) {
+      meta.content = document.title;
     }
-  </script>
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is this free?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. DocDeskew is completely free to use." }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you upload my files?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Your files are processed locally in your browser and never uploaded to our server." }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I deskew a scanned PDF?",
-          "acceptedAnswer": { "@type": "Answer", "text": "If your PDF is a scanned document, convert it to images first, deskew each page, then merge back to a PDF." }
-        }
-      ]
+    for (const meta of document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]')) {
+      meta.content = description.content;
     }
-  </script>
-
-
+    for (const link of document.querySelectorAll('a.tool-card, .tool-guide a, a[data-i18n="nav.home"], a.brand')) {
+      const target = new URL(link.href);
+      if (lang === 'en') target.searchParams.delete('lang');
+      else target.searchParams.set('lang', lang);
+      link.setAttribute('href', target.pathname + target.search + target.hash);
+    }
+  };
+})();
+</script>
   <style>
     * { box-sizing: border-box; }
 
@@ -734,17 +715,8 @@
   </div>
 
   <div class="container">
-    <h1 data-i18n="app.title">Free Document Scan</h1>
-    <p class="subtitle" data-i18n="app.subtitle">Turn your photo into an A4 document image or PDF.</p>
-    <div class="details" style="margin: 12px 0 0;">
-      <p style="margin: 0; color: var(--theme-ink); line-height: 1.6;">
-        Free deskew scan document from photo. Fix skew &amp; perspective, auto-detect corners, and export a clean scan as PNG/JPG/PDF — no data transfer to servers.
-      </p>
-      <p style="margin: 8px 0 0; color: var(--theme-muted); line-height: 1.6; font-size: 13px;">
-        Need to deskew a scanned PDF? Convert pages via <a href="../pdf/to-image/" style="color:var(--theme-accent); border-bottom: 1px dashed rgba(207, 214, 255, 0.35);">PDF to Image</a>,
-        then merge back with <a href="../pdf/merge/" style="color:var(--theme-accent); border-bottom: 1px dashed rgba(207, 214, 255, 0.35);">Merge PDFs</a>.
-      </p>
-    </div>
+    <h1 data-i18n="app.title">Deskew Images Online</h1>
+    <p class="subtitle" data-i18n="app.subtitle">Straighten a document photo and correct perspective in your browser. Check the detected corners, drag any misplaced points and save as PNG, JPG or PDF.</p>
 
     <div class="top-area">
       <div class="howto" aria-label="How to use">
@@ -804,6 +776,12 @@
         <canvas id="outputCanvas"></canvas>
       </div>
     </div>
+    <aside class="tool-guide">
+      <h2>How to deskew a scanned PDF</h2>
+      <p>Convert the pages to PNG with PDF to Image. Open each PNG here, align the four points with the paper corners and select Start. Save each result as a PDF, then merge the pages in order. This creates image pages without a searchable text layer.</p>
+      <div><a href="/pdf/to-image/" data-i18n="tool.pdfToImage.title">PDF to Image</a> <a href="/pdf/merge/" data-i18n="tool.pdfMerge.title">Merge PDFs</a></div>
+      <script type="application/json">{"en": ["How to deskew a scanned PDF", "Convert the pages to PNG with PDF to Image. Open each PNG here, align the four points with the paper corners and select Start. Save each result as a PDF, then merge the pages in order. This creates image pages without a searchable text layer."], "ja": ["スキャンした PDF の傾きを補正するには", "PDF をページごとに PNG に変換します。ここで各画像を開き、用紙の四隅に点を合わせて「開始」を押します。結果を PDF で保存し、順番に結合します。文字検索用のテキスト層は引き継がれません。"], "zh-hans": ["如何校正扫描 PDF 的倾斜页面？", "先用「PDF 转图片」将各页导出为 PNG。在这里逐张打开，把四个点对准纸张四角，点击开始。将每页保存为 PDF，再按顺序合并。新文件是图片版 PDF，原有的可搜索文字层会丢失。"], "zh-hant": ["如何校正掃描 PDF 的傾斜頁面？", "先將 PDF 各頁轉成 PNG。在這裡逐張開啟，將四個點對準紙張四角，按下開始。將各頁存成 PDF，再依序合併。新檔案不會保留可搜尋的文字層。"], "es": ["Cómo enderezar un PDF escaneado", "Convierte las páginas a PNG. Abre cada imagen aquí, ajusta los cuatro puntos a las esquinas del papel e inicia la corrección. Guarda cada página como PDF y únelas en orden. El resultado pierde la capa de texto que permite búsquedas."], "ko": ["스캔한 PDF의 기울기를 보정하는 방법", "PDF 각 페이지를 PNG로 변환하세요. 여기에서 한 장씩 열어 네 점을 종이 모서리에 맞추고 시작을 누르세요. 각 결과를 PDF로 저장한 뒤 순서대로 합치세요. 검색 가능한 텍스트 레이어는 유지되지 않습니다."], "ru": ["Как выровнять отсканированный PDF", "Преобразуйте страницы в PNG. Откройте каждую здесь, совместите точки с углами листа и запустите коррекцию. Сохраните результаты в PDF и объедините их по порядку. Текстовый слой для поиска не сохранится."], "ar": ["كيف أصحح ميل صفحات PDF الممسوحة ضوئيًا؟", "حوّل الصفحات إلى PNG وافتح كل صورة هنا. طابق النقاط الأربع مع زوايا الورقة ثم ابدأ التصحيح. احفظ كل صفحة بصيغة PDF وادمج الصفحات بالترتيب. لن تُحفظ طبقة النص القابلة للبحث."]}</script>
+    </aside>
   </div>
 
   <footer class="footer">© <span id="copyrightYear"></span> docdeskew.com</footer>

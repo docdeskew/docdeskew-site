@@ -3,10 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Compress Image to 100, 200 or 500 KB | DocDeskew</title>
-  <meta name="description" content="Crop and compress images to a target file size. Export JPG, JPEG, PNG, WebP, GIF or BMP directly from your browser.">
-  <link rel="canonical" href="https://docdeskew.com/image/compress/">
-  <link rel="icon" href="/favicon.ico">
+  <title>Compress Image to 100 KB, 200 KB or 500 KB | DocDeskew</title>
+  <meta name="description" content="Crop a photo and compress it to 100 KB, 200 KB, 500 KB or a custom limit. Compare quality and check the actual file size before downloading. No upload.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="alternate" hreflang="en" href="https://docdeskew.com/image/compress/?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://docdeskew.com/image/compress/?lang=ja">
+  <link rel="alternate" hreflang="zh-Hans" href="https://docdeskew.com/image/compress/?lang=zh-hans">
+  <link rel="alternate" hreflang="zh-Hant" href="https://docdeskew.com/image/compress/?lang=zh-hant">
+  <link rel="alternate" hreflang="es" href="https://docdeskew.com/image/compress/?lang=es">
+  <link rel="alternate" hreflang="ko" href="https://docdeskew.com/image/compress/?lang=ko">
+  <link rel="alternate" hreflang="ru" href="https://docdeskew.com/image/compress/?lang=ru">
+  <link rel="alternate" hreflang="ar" href="https://docdeskew.com/image/compress/?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://docdeskew.com/image/compress/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DocDeskew">
+  <meta property="og:url" content="https://docdeskew.com/image/compress/">
+  <meta property="og:title" content="Compress Image to 100 KB, 200 KB or 500 KB | DocDeskew">
+  <meta property="og:description" content="Crop a photo and compress it to 100 KB, 200 KB, 500 KB or a custom limit. Compare quality and check the actual file size before downloading. No upload.">
+  <meta property="og:image" content="https://docdeskew.com/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Compress Image to 100 KB, 200 KB or 500 KB | DocDeskew">
+  <meta name="twitter:description" content="Crop a photo and compress it to 100 KB, 200 KB, 500 KB or a custom limit. Compare quality and check the actual file size before downloading. No upload.">
+  <meta name="twitter:image" content="https://docdeskew.com/logo.png">
+  <script>// GitHub Pages serves the same HTML for all ?lang= variants. Emit a single
+// canonical from the registered URLs, independent of cookies or browser locale.
+(() => {
+  const variants = new Map(Array.from(
+    document.querySelectorAll('link[hreflang]'),
+    link => [link.hreflang.toLowerCase(), link.href]
+  ));
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  const defaultTitle = document.title;
+  const description = document.querySelector('meta[name="description"]');
+  const defaultDescription = description.content;
+
+  function syncUrl() {
+    const requested = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+    canonical.href = variants.get(requested) || variants.get('x-default');
+    document.querySelector('meta[property="og:url"]').content = canonical.href;
+  }
+  syncUrl();
+  document.head.append(canonical);
+
+  window.updatePageMetadata = lang => {
+    syncUrl();
+    const heading = document.querySelector('h1');
+    const intro = heading.nextElementSibling;
+    const guide = document.querySelector('.tool-guide');
+    if (guide) {
+      const translations = JSON.parse(guide.querySelector('script').textContent);
+      const [title, text] = translations[lang] || translations.en;
+      guide.querySelector('h2').textContent = title;
+      guide.querySelector('p').textContent = text;
+    }
+    document.title = lang === 'en' ? defaultTitle : heading.textContent.trim() + ' | DocDeskew';
+    description.content = lang !== 'en' && intro?.matches('p') ? intro.textContent.trim() : defaultDescription;
+    for (const meta of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) {
+      meta.content = document.title;
+    }
+    for (const meta of document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]')) {
+      meta.content = description.content;
+    }
+    for (const link of document.querySelectorAll('a.tool-card, .tool-guide a, a[data-i18n="nav.home"], a.brand')) {
+      const target = new URL(link.href);
+      if (lang === 'en') target.searchParams.delete('lang');
+      else target.searchParams.set('lang', lang);
+      link.setAttribute('href', target.pathname + target.search + target.hash);
+    }
+  };
+})();
+</script>
   <link rel="stylesheet" href="/shared/app.css">
   <link rel="stylesheet" href="/shared/theme.css">
   <link rel="stylesheet" href="/apps/image/image-compress/app.css">
@@ -117,6 +186,12 @@
         </figure>
       </section>
     </div>
+    <aside class="tool-guide">
+      <h2>How to compress a photo to 200 KB</h2>
+      <p>Crop unused borders first. Select 200 KB and JPG, then compare small details in the preview. Check the final dimensions too, since meeting the limit may reduce the pixel count.</p>
+      <div><a href="/heic/" data-i18n="tool.heic.title">HEIC to JPG</a> <a href="/pdf/converter/" data-i18n="tool.pdfConverter.title">Images to PDF</a></div>
+      <script type="application/json">{"en": ["How to compress a photo to 200 KB", "Crop unused borders first. Select 200 KB and JPG, then compare small details in the preview. Check the final dimensions too, since meeting the limit may reduce the pixel count."], "ja": ["写真を 200 KB 以下にするには", "余白を切り取り、200 KB と JPG を選びます。プレビューで細部を比較し、圧縮後の画像サイズも確認してください。上限に合わせて画素数が減る場合があります。"], "zh-hans": ["怎样把照片压缩到 200 KB 以内？", "先裁去多余边缘，选择 200 KB 和 JPG。压缩后对比预览中的细节，并检查输出尺寸，因为达到上限可能需要减少像素。"], "zh-hant": ["如何將照片壓縮到 200 KB 以內？", "先裁掉多餘邊緣，選擇 200 KB 和 JPG。壓縮後比較預覽細節，並檢查輸出尺寸，因為可能需要減少像素。"], "es": ["Cómo reducir una foto a 200 KB", "Recorta los bordes, elige 200 KB y JPG y compara los detalles. Revisa las dimensiones finales porque el límite puede reducir el número de píxeles."], "ko": ["사진을 200 KB 이하로 줄이는 방법", "여백을 자르고 200 KB와 JPG를 선택하세요. 미리보기에서 세부 사항을 비교하세요. 용량에 맞춰 픽셀 수가 줄 수 있으니 출력 크기도 확인하세요."], "ru": ["Как сжать фото до 200 КБ", "Обрежьте поля, выберите 200 КБ и JPG и сравните детали на экране. Проверьте размеры результата, так как для сжатия может потребоваться уменьшить число пикселей."], "ar": ["كيف أضغط صورة إلى 200 كيلوبايت؟", "اقصص الحواف الزائدة واختر 200 KB وJPG ثم قارن التفاصيل في المعاينة. تحقق من الأبعاد النهائية فقد ينخفض عدد البكسلات لبلوغ الحد."]}</script>
+    </aside>
   </main>
   <script src="/assets/common.packed.js"></script>
   <script src="/assets/gifshot.min.js"></script>

@@ -4,13 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Convert HEIC to JPG/JPEG, PNG, WebP, GIF, BMP, or PDF locally in your browser. Completely free—no data transfer to servers, no accounts.">
-  <meta name="keywords" content="heic to jpg, heic to png, heic to jpeg, heic to pdf, heic to webp, heic to gif, heic to bmp, heic to jpg converter, heic to jpg free, heic file to jpg, heic to jpg converter free, iphone heic converter, heic converter online, no upload">
-  <meta name="robots" content="index,follow">
+  <title>HEIC to JPG Converter – Convert iPhone Photos Online | DocDeskew</title>
+  <meta name="description" content="Convert HEIC or HEIF photos to JPG, PNG, WebP, GIF, BMP or PDF for free. Choose multiple iPhone photos at once and convert locally without uploading.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="icon" type="image/png" href="/logo.png">
   <link rel="apple-touch-icon" href="/logo.png">
-
-  <link rel="canonical" href="https://docdeskew.com/heic/">
   <link rel="alternate" hreflang="en" href="https://docdeskew.com/heic/?lang=en">
   <link rel="alternate" hreflang="ja" href="https://docdeskew.com/heic/?lang=ja">
   <link rel="alternate" hreflang="zh-Hans" href="https://docdeskew.com/heic/?lang=zh-hans">
@@ -20,22 +18,65 @@
   <link rel="alternate" hreflang="ru" href="https://docdeskew.com/heic/?lang=ru">
   <link rel="alternate" hreflang="ar" href="https://docdeskew.com/heic/?lang=ar">
   <link rel="alternate" hreflang="x-default" href="https://docdeskew.com/heic/">
-
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DocDeskew">
-  <meta property="og:title" content="Free HEIC to JPG/PNG/PDF Converter | DocDeskew">
-  <meta property="og:description" content="Convert HEIC to JPG/JPEG, PNG, WebP, GIF, BMP, or PDF locally in your browser. Completely free—no data transfer to servers, no accounts.">
   <meta property="og:url" content="https://docdeskew.com/heic/">
+  <meta property="og:title" content="HEIC to JPG Converter – Convert iPhone Photos Online | DocDeskew">
+  <meta property="og:description" content="Convert HEIC or HEIF photos to JPG, PNG, WebP, GIF, BMP or PDF for free. Choose multiple iPhone photos at once and convert locally without uploading.">
   <meta property="og:image" content="https://docdeskew.com/logo.png">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Free HEIC to JPG/PNG/PDF Converter | DocDeskew">
-  <meta name="twitter:description" content="Convert HEIC to JPG/JPEG, PNG, WebP, GIF, BMP, or PDF locally in your browser. Completely free—no data transfer to servers, no accounts.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HEIC to JPG Converter – Convert iPhone Photos Online | DocDeskew">
+  <meta name="twitter:description" content="Convert HEIC or HEIF photos to JPG, PNG, WebP, GIF, BMP or PDF for free. Choose multiple iPhone photos at once and convert locally without uploading.">
   <meta name="twitter:image" content="https://docdeskew.com/logo.png">
+  <script>// GitHub Pages serves the same HTML for all ?lang= variants. Emit a single
+// canonical from the registered URLs, independent of cookies or browser locale.
+(() => {
+  const variants = new Map(Array.from(
+    document.querySelectorAll('link[hreflang]'),
+    link => [link.hreflang.toLowerCase(), link.href]
+  ));
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  const defaultTitle = document.title;
+  const description = document.querySelector('meta[name="description"]');
+  const defaultDescription = description.content;
 
-  <meta name="theme-color" content="#15162b">
-  <title>Free HEIC to JPG/PNG/PDF Converter | DocDeskew</title>
+  function syncUrl() {
+    const requested = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+    canonical.href = variants.get(requested) || variants.get('x-default');
+    document.querySelector('meta[property="og:url"]').content = canonical.href;
+  }
+  syncUrl();
+  document.head.append(canonical);
 
+  window.updatePageMetadata = lang => {
+    syncUrl();
+    const heading = document.querySelector('h1');
+    const intro = heading.nextElementSibling;
+    const guide = document.querySelector('.tool-guide');
+    if (guide) {
+      const translations = JSON.parse(guide.querySelector('script').textContent);
+      const [title, text] = translations[lang] || translations.en;
+      guide.querySelector('h2').textContent = title;
+      guide.querySelector('p').textContent = text;
+    }
+    document.title = lang === 'en' ? defaultTitle : heading.textContent.trim() + ' | DocDeskew';
+    description.content = lang !== 'en' && intro?.matches('p') ? intro.textContent.trim() : defaultDescription;
+    for (const meta of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) {
+      meta.content = document.title;
+    }
+    for (const meta of document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]')) {
+      meta.content = description.content;
+    }
+    for (const link of document.querySelectorAll('a.tool-card, .tool-guide a, a[data-i18n="nav.home"], a.brand')) {
+      const target = new URL(link.href);
+      if (lang === 'en') target.searchParams.delete('lang');
+      else target.searchParams.set('lang', lang);
+      link.setAttribute('href', target.pathname + target.search + target.hash);
+    }
+  };
+})();
+</script>
   <style>
     :root {
       color-scheme: light;
@@ -494,7 +535,7 @@
 
   <main class="container">
     <section class="hero">
-      <h1 data-i18n="toolpage.heic.title">HEIC to JPG/PNG/WebP/GIF/BMP/PDF</h1>
+      <h1 data-i18n="toolpage.heic.title">HEIC to JPG Converter</h1>
       <p data-i18n="toolpage.heic.subtitle">Convert iPhone HEIC photos to JPG, PNG, WebP, GIF, BMP, or PDF locally.</p>
       <div class="hero-badges">
         <span class="badge" data-i18n="tool.feature.local">100% client-side processing</span>
@@ -551,6 +592,12 @@
         <div id="resultsGrid" class="results-grid"></div>
       </div>
     </section>
+    <aside class="tool-guide">
+      <h2>Should I convert HEIC to JPG or PNG?</h2>
+      <p>Choose JPG for a photo you need to attach to a form. Choose PNG to avoid another round of lossy compression. If the form has a KB limit, compress the converted image before submitting.</p>
+      <div><a href="/image/compress/" data-i18n="compress.title">Image Compressor</a> <a href="/pdf/converter/" data-i18n="tool.pdfConverter.title">Images to PDF</a></div>
+      <script type="application/json">{"en": ["Should I convert HEIC to JPG or PNG?", "Choose JPG for a photo you need to attach to a form. Choose PNG to avoid another round of lossy compression. If the form has a KB limit, compress the converted image before submitting."], "ja": ["HEIC を JPG と PNG のどちらに変換する？", "申請フォーム用の写真には JPG が便利です。再度の非可逆圧縮を避けるなら PNG を選びます。容量制限がある場合は変換後に圧縮してください。"], "zh-hans": ["HEIC 转 JPG 还是 PNG？", "在线填表上传照片时通常选 JPG。若想避免再次有损压缩，可选 PNG。表单有大小限制时，先转换再用图片压缩工具调整到指定 KB。"], "zh-hant": ["HEIC 要轉 JPG 還是 PNG？", "表單照片通常選 JPG。若要避免再次失真壓縮，可選 PNG。表單有限制檔案大小時，轉換後再壓縮到指定 KB。"], "es": ["¿Conviene convertir HEIC a JPG o PNG?", "Usa JPG para adjuntar fotos a formularios o PNG para evitar otra compresión con pérdida. Si hay un límite en KB, comprime la imagen después de convertirla."], "ko": ["HEIC를 JPG와 PNG 중 무엇으로 변환할까요?", "신청서용 사진에는 JPG를, 추가 손실 압축을 피하려면 PNG를 선택하세요. 용량 제한이 있으면 변환한 이미지를 압축하세요."], "ru": ["Во что перевести HEIC, в JPG или PNG?", "Для фото в анкете выберите JPG. Чтобы избежать повторного сжатия с потерями, выберите PNG. Если есть ограничение в КБ, сожмите изображение после преобразования."], "ar": ["هل أحوّل HEIC إلى JPG أم PNG؟", "اختر JPG لإرفاق صورة بنموذج أو PNG لتجنب ضغط إضافي يفقد بعض التفاصيل. إذا كان الحجم محدودًا فاضغط الصورة بعد التحويل."]}</script>
+    </aside>
   </main>
 
   <footer class="footer">© <span id="copyrightYear"></span> docdeskew.com</footer>

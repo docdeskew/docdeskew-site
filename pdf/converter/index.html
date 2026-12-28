@@ -4,13 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Free PDF converter to combine PDFs and images (JPG, PNG, WebP, BMP, HEIC) into one A4 PDF locally in your browser. No data transfer to servers.">
-  <meta name="keywords" content="free pdf converter, pdf converter, online pdf converter, convert to pdf, jpg to pdf, jpeg to pdf, png to pdf, webp to pdf, bmp to pdf, heic to pdf, image to pdf, pdf and image to pdf, merge pdf and images, combine pdf and images, a4 pdf, secure pdf converter, no upload, offline pdf converter, browser pdf converter, batch pdf converter">
-  <meta name="robots" content="index,follow">
+  <title>JPG, PNG &amp; HEIC to PDF – Combine Images and PDFs | DocDeskew</title>
+  <meta name="description" content="Convert JPG, PNG, HEIC, WebP and BMP images to PDF. Arrange photos alongside existing PDFs and download one document directly from your browser.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="icon" type="image/png" href="/logo.png">
   <link rel="apple-touch-icon" href="/logo.png">
-
-  <link rel="canonical" href="https://docdeskew.com/pdf/converter/">
   <link rel="alternate" hreflang="en" href="https://docdeskew.com/pdf/converter/?lang=en">
   <link rel="alternate" hreflang="ja" href="https://docdeskew.com/pdf/converter/?lang=ja">
   <link rel="alternate" hreflang="zh-Hans" href="https://docdeskew.com/pdf/converter/?lang=zh-hans">
@@ -20,22 +18,65 @@
   <link rel="alternate" hreflang="ru" href="https://docdeskew.com/pdf/converter/?lang=ru">
   <link rel="alternate" hreflang="ar" href="https://docdeskew.com/pdf/converter/?lang=ar">
   <link rel="alternate" hreflang="x-default" href="https://docdeskew.com/pdf/converter/">
-
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DocDeskew">
-  <meta property="og:title" content="Free PDF Converter (JPG/PNG/HEIC to PDF) | DocDeskew">
-  <meta property="og:description" content="Free PDF converter to combine PDFs and images (JPG, PNG, WebP, BMP, HEIC) into one A4 PDF locally in your browser. No data transfer to servers.">
   <meta property="og:url" content="https://docdeskew.com/pdf/converter/">
+  <meta property="og:title" content="JPG, PNG &amp; HEIC to PDF – Combine Images and PDFs | DocDeskew">
+  <meta property="og:description" content="Convert JPG, PNG, HEIC, WebP and BMP images to PDF. Arrange photos alongside existing PDFs and download one document directly from your browser.">
   <meta property="og:image" content="https://docdeskew.com/logo.png">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Free PDF Converter (JPG/PNG/HEIC to PDF) | DocDeskew">
-  <meta name="twitter:description" content="Free PDF converter to combine PDFs and images (JPG, PNG, WebP, BMP, HEIC) into one A4 PDF locally in your browser. No data transfer to servers.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="JPG, PNG &amp; HEIC to PDF – Combine Images and PDFs | DocDeskew">
+  <meta name="twitter:description" content="Convert JPG, PNG, HEIC, WebP and BMP images to PDF. Arrange photos alongside existing PDFs and download one document directly from your browser.">
   <meta name="twitter:image" content="https://docdeskew.com/logo.png">
+  <script>// GitHub Pages serves the same HTML for all ?lang= variants. Emit a single
+// canonical from the registered URLs, independent of cookies or browser locale.
+(() => {
+  const variants = new Map(Array.from(
+    document.querySelectorAll('link[hreflang]'),
+    link => [link.hreflang.toLowerCase(), link.href]
+  ));
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  const defaultTitle = document.title;
+  const description = document.querySelector('meta[name="description"]');
+  const defaultDescription = description.content;
 
-  <meta name="theme-color" content="#15162b">
-  <title>Free PDF Converter (JPG/PNG/HEIC to PDF) | DocDeskew</title>
+  function syncUrl() {
+    const requested = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+    canonical.href = variants.get(requested) || variants.get('x-default');
+    document.querySelector('meta[property="og:url"]').content = canonical.href;
+  }
+  syncUrl();
+  document.head.append(canonical);
 
+  window.updatePageMetadata = lang => {
+    syncUrl();
+    const heading = document.querySelector('h1');
+    const intro = heading.nextElementSibling;
+    const guide = document.querySelector('.tool-guide');
+    if (guide) {
+      const translations = JSON.parse(guide.querySelector('script').textContent);
+      const [title, text] = translations[lang] || translations.en;
+      guide.querySelector('h2').textContent = title;
+      guide.querySelector('p').textContent = text;
+    }
+    document.title = lang === 'en' ? defaultTitle : heading.textContent.trim() + ' | DocDeskew';
+    description.content = lang !== 'en' && intro?.matches('p') ? intro.textContent.trim() : defaultDescription;
+    for (const meta of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) {
+      meta.content = document.title;
+    }
+    for (const meta of document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]')) {
+      meta.content = description.content;
+    }
+    for (const link of document.querySelectorAll('a.tool-card, .tool-guide a, a[data-i18n="nav.home"], a.brand')) {
+      const target = new URL(link.href);
+      if (lang === 'en') target.searchParams.delete('lang');
+      else target.searchParams.set('lang', lang);
+      link.setAttribute('href', target.pathname + target.search + target.hash);
+    }
+  };
+})();
+</script>
   <style>
     :root {
       color-scheme: light;
@@ -578,7 +619,7 @@
   <main class="container">
     <section class="hero">
       <div>
-        <h1 data-i18n="toolpage.pdfConverter.title">PDF Converter</h1>
+        <h1 data-i18n="toolpage.pdfConverter.title">Images to PDF</h1>
         <p data-i18n="toolpage.pdfConverter.subtitle">Combine PDFs and images into one PDF directly in your browser.</p>
         <div class="hero-badges">
           <span class="badge" data-i18n="tool.feature.local">100% client-side processing</span>
@@ -635,6 +676,12 @@
         </div>
       </div>
     </section>
+    <aside class="tool-guide">
+      <h2>How to combine photos and PDFs</h2>
+      <p>To add a photographed receipt to a report, straighten it first with the document scanner. Add the JPG and the report here, then drag the receipt to the end of the list.</p>
+      <div><a href="/deskew/" data-i18n="tool.deskew.title">Deskew Document Photos</a> <a href="/pdf/merge/" data-i18n="tool.pdfMerge.title">Merge PDFs</a></div>
+      <script type="application/json">{"en": ["How to combine photos and PDFs", "To add a photographed receipt to a report, straighten it first with the document scanner. Add the JPG and the report here, then drag the receipt to the end of the list."], "ja": ["写真と PDF をまとめるには", "領収書の写真は先にスキャナーで傾きを補正します。JPG と報告書を追加し、領収書を末尾に移動します。"], "zh-hans": ["如何将照片插入 PDF？", "要把收据附在报告后面，先用扫描工具校正收据照片。将 JPG 和报告添加到这里，再把收据拖到列表末尾。"], "zh-hant": ["如何將照片加入 PDF？", "先用掃描工具校正收據照片。將 JPG 和報告加入這裡，再把收據拖曳到清單末尾。"], "es": ["Cómo combinar fotos y PDF", "Endereza la foto del recibo con el escáner. Añade el JPG y el informe aquí y arrastra el recibo al final de la lista."], "ko": ["사진과 PDF를 합치는 방법", "스캐너로 영수증 사진의 기울기를 보정하세요. JPG와 보고서를 추가하고 영수증을 목록 끝으로 드래그하세요."], "ru": ["Как объединить фото и PDF", "Выровняйте фото чека в сканере. Добавьте сюда JPG и отчёт, затем перетащите чек в конец списка."], "ar": ["كيف أجمع الصور وملفات PDF؟", "صحح ميل صورة الإيصال بالماسح أولًا. أضف صورة JPG والتقرير هنا واسحب الإيصال إلى نهاية القائمة."]}</script>
+    </aside>
   </main>
 
   <footer class="footer">© <span id="copyrightYear"></span> docdeskew.com</footer>

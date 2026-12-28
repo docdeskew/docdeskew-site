@@ -4,13 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Free document tools: scan from photo, PDF merge/split, PDF converter (images to PDF), and HEIC conversion to JPG/PNG/WebP/GIF/BMP/PDF. All tools run locally in your browser, with no data transfer to servers.">
-  <meta name="keywords" content="free document tools, scan from photo, free document scan, pdf combine, pdf merge, pdf split, pdf to jpg, pdf to png, pdf to webp, pdf to gif, pdf to bmp, pdf converter, free pdf converter, online pdf converter, image to pdf, jpg to pdf, png to pdf, webp to pdf, bmp to pdf, heic to jpg, heic to png, heic to jpeg, heic to pdf, heic to jpg converter, heic to jpg free, heic file to jpg, heic to jpg converter free, heic to webp, heic to gif, heic to bmp, online document tools, no upload">
-  <meta name="robots" content="index,follow">
+  <title>Free PDF, Image &amp; Document Scanning Tools | DocDeskew</title>
+  <meta name="description" content="Straighten document photos, compress images to a KB limit, convert HEIC, and merge or split PDFs. All seven tools run in your browser without uploading files.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="icon" type="image/png" href="/logo.png">
   <link rel="apple-touch-icon" href="/logo.png">
-
-  <link rel="canonical" href="https://docdeskew.com/">
   <link rel="alternate" hreflang="en" href="https://docdeskew.com/?lang=en">
   <link rel="alternate" hreflang="ja" href="https://docdeskew.com/?lang=ja">
   <link rel="alternate" hreflang="zh-Hans" href="https://docdeskew.com/?lang=zh-hans">
@@ -20,22 +18,66 @@
   <link rel="alternate" hreflang="ru" href="https://docdeskew.com/?lang=ru">
   <link rel="alternate" hreflang="ar" href="https://docdeskew.com/?lang=ar">
   <link rel="alternate" hreflang="x-default" href="https://docdeskew.com/">
-
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DocDeskew">
-  <meta property="og:title" content="Free Document Tools | DocDeskew">
-  <meta property="og:description" content="Free document tools: scan from photo, PDF tools, and HEIC conversion. All tools run locally in your browser, with no data transfer to servers.">
   <meta property="og:url" content="https://docdeskew.com/">
+  <meta property="og:title" content="Free PDF, Image &amp; Document Scanning Tools | DocDeskew">
+  <meta property="og:description" content="Straighten document photos, compress images to a KB limit, convert HEIC, and merge or split PDFs. All seven tools run in your browser without uploading files.">
   <meta property="og:image" content="https://docdeskew.com/logo.png">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Free Document Tools | DocDeskew">
-  <meta name="twitter:description" content="Free document tools: scan from photo, PDF tools, and HEIC conversion. All tools run locally in your browser, with no data transfer to servers.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free PDF, Image &amp; Document Scanning Tools | DocDeskew">
+  <meta name="twitter:description" content="Straighten document photos, compress images to a KB limit, convert HEIC, and merge or split PDFs. All seven tools run in your browser without uploading files.">
   <meta name="twitter:image" content="https://docdeskew.com/logo.png">
+  <script>// GitHub Pages serves the same HTML for all ?lang= variants. Emit a single
+// canonical from the registered URLs, independent of cookies or browser locale.
+(() => {
+  const variants = new Map(Array.from(
+    document.querySelectorAll('link[hreflang]'),
+    link => [link.hreflang.toLowerCase(), link.href]
+  ));
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  const defaultTitle = document.title;
+  const description = document.querySelector('meta[name="description"]');
+  const defaultDescription = description.content;
 
-  <meta name="theme-color" content="#15162b">
-  <title>Free Document Tools | DocDeskew</title>
+  function syncUrl() {
+    const requested = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+    canonical.href = variants.get(requested) || variants.get('x-default');
+    document.querySelector('meta[property="og:url"]').content = canonical.href;
+  }
+  syncUrl();
+  document.head.append(canonical);
 
+  window.updatePageMetadata = lang => {
+    syncUrl();
+    const heading = document.querySelector('h1');
+    const intro = heading.nextElementSibling;
+    const guide = document.querySelector('.tool-guide');
+    if (guide) {
+      const translations = JSON.parse(guide.querySelector('script').textContent);
+      const [title, text] = translations[lang] || translations.en;
+      guide.querySelector('h2').textContent = title;
+      guide.querySelector('p').textContent = text;
+    }
+    document.title = lang === 'en' ? defaultTitle : heading.textContent.trim() + ' | DocDeskew';
+    description.content = lang !== 'en' && intro?.matches('p') ? intro.textContent.trim() : defaultDescription;
+    for (const meta of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) {
+      meta.content = document.title;
+    }
+    for (const meta of document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]')) {
+      meta.content = description.content;
+    }
+    for (const link of document.querySelectorAll('a.tool-card, .tool-guide a, a[data-i18n="nav.home"], a.brand')) {
+      const target = new URL(link.href);
+      if (lang === 'en') target.searchParams.delete('lang');
+      else target.searchParams.set('lang', lang);
+      link.setAttribute('href', target.pathname + target.search + target.hash);
+    }
+  };
+})();
+</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DocDeskew","url":"https://docdeskew.com/"}</script>
   <style>
     :root {
       color-scheme: light;
@@ -311,8 +353,8 @@
 
   <main class="container">
     <section class="hero">
-      <h1 data-i18n="home.title">Free document tools, all in your browser</h1>
-      <p data-i18n="home.subtitle">Scan, convert, and process files locally. No data transfer to servers, no accounts.</p>
+      <h1 data-i18n="home.title">Free PDF, image and document tools</h1>
+      <p data-i18n="home.subtitle">Straighten scans, compress photos and convert files in your browser. No uploads or accounts.</p>
       <div class="hero-badges">
         <span class="badge" data-i18n="badge.local">Local-only</span>
         <span class="badge" data-i18n="badge.free">Completely free</span>
@@ -328,7 +370,7 @@
     <section class="tool-grid">
             <a class="tool-card" href="/deskew/">
         <span class="tool-tag" data-i18n="tag.scan">Scan from photo</span>
-        <h3 data-i18n="tool.deskew.title">Free Document Scan</h3>
+        <h3 data-i18n="tool.deskew.title">Deskew Document Photos</h3>
         <p data-i18n="tool.deskew.desc">Fix skew and perspective from a photo. Export clean scans as PNG, JPG, or PDF.</p>
         <img src="/deskew/demo.png" alt="Document deskew preview" loading="lazy">
         <span class="tool-cta" data-i18n="tool.open">Open tool</span>
@@ -337,7 +379,7 @@
       <a class="tool-card" href="/image/compress/">
         <span class="tool-tag" data-i18n="tag.image">Image</span>
         <h3 data-i18n="compress.title">Image Compressor</h3>
-        <p data-i18n="compress.desc">Crop an image, compress it to a file size limit, and compare the result. Your image stays in your browser.</p>
+        <p data-i18n="compress.desc">Crop and compress a photo to 100 KB, 200 KB, 500 KB or a custom limit.</p>
         <img src="/apps/image/image-compress/demo.jpg" alt="Original and compressed images with their file sizes" loading="lazy">
         <span class="tool-cta" data-i18n="tool.open">Open tool</span>
       </a>
@@ -368,16 +410,16 @@
 
       <a class="tool-card" href="/pdf/converter/">
         <span class="tool-tag" data-i18n="tag.pdf">PDF</span>
-        <h3 data-i18n="tool.pdfConverter.title">PDF Converter</h3>
-        <p data-i18n="tool.pdfConverter.desc">Combine PDFs and images (JPG, PNG, WebP, BMP) into one PDF locally.</p>
+        <h3 data-i18n="tool.pdfConverter.title">Images to PDF</h3>
+        <p data-i18n="tool.pdfConverter.desc">Combine JPG, PNG, HEIC, WebP and BMP images with PDFs in one document.</p>
         <img src="/pdf/converter/demo.png" alt="PDF converter preview" loading="lazy">
         <span class="tool-cta" data-i18n="tool.open">Open tool</span>
       </a>
 
       <a class="tool-card" href="/heic/">
         <span class="tool-tag" data-i18n="tag.image">HEIC</span>
-        <h3 data-i18n="tool.heic.title">HEIC Converter</h3>
-        <p data-i18n="tool.heic.desc">Convert iPhone HEIC photos to JPG, PNG, WebP, GIF, or BMP locally, with no data transfer to servers.</p>
+        <h3 data-i18n="tool.heic.title">HEIC to JPG</h3>
+        <p data-i18n="tool.heic.desc">Convert HEIC photos to JPG, PNG, WebP, GIF, BMP or PDF in your browser.</p>
         <img src="/heic/demo.png" alt="HEIC converter preview" loading="lazy">
         <span class="tool-cta" data-i18n="tool.open">Open tool</span>
       </a>
