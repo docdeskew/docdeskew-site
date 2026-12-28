@@ -39,6 +39,7 @@ label { margin: 0; cursor: pointer; }
   color: var(--theme-muted);
 }
 #pdfInput:focus-visible + label { outline: 3px solid var(--theme-accent); }
+#pdfInput:disabled + label { cursor: wait; opacity: .65; }
 .example {
   display: flex;
   align-items: center;
