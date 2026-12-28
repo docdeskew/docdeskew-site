@@ -1,0 +1,19 @@
+{
+  "opencv.js": {
+    "url": "https://docs.opencv.org/4.7.0/opencv.js",
+    "source": "https://github.com/opencv/opencv/releases/download/4.7.0/opencv-docs-4.7.0.zip#4.7.0/opencv.js",
+    "sha256": "7beec9c6b373927a6d68b145bff380a7b5c7f1b4a8c32bf88d11e591e54930a6"
+  },
+  "jscanify.min.js": {
+    "url": "https://cdn.jsdelivr.net/gh/ColonelParrot/jscanify@e9af1941e6501dbe17ad66a69bd92178ca12104d/src/jscanify.min.js",
+    "sha256": "462e8f1a5812e3b68b94bdf7c43887c765ea95cb6f5dbf1f1e3c414fbcfc46e7"
+  },
+  "opencv-LICENSE.txt": {
+    "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "jscanify-LICENSE.txt": {
+    "url": "https://raw.githubusercontent.com/ColonelParrot/jscanify/e9af1941e6501dbe17ad66a69bd92178ca12104d/LICENSE",
+    "sha256": "5a4b4d2c8d93589a1f59d350d0b7fdde81e6d1892ed468eee9b4740d190d1939"
+  }
+}
