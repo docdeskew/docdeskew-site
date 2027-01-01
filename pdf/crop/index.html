@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crop PDF Online – Automatically Remove PDF Margins | DocDeskew</title>
+  <meta name="description" content="Trim white or black margins from scanned PDFs, adjust the crop box and choose all, odd or even pages. Preserve selectable text and original image quality.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="alternate" hreflang="en" href="https://docdeskew.com/pdf/crop/?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://docdeskew.com/pdf/crop/?lang=ja">
+  <link rel="alternate" hreflang="zh-Hans" href="https://docdeskew.com/pdf/crop/?lang=zh-hans">
+  <link rel="alternate" hreflang="zh-Hant" href="https://docdeskew.com/pdf/crop/?lang=zh-hant">
+  <link rel="alternate" hreflang="es" href="https://docdeskew.com/pdf/crop/?lang=es">
+  <link rel="alternate" hreflang="ko" href="https://docdeskew.com/pdf/crop/?lang=ko">
+  <link rel="alternate" hreflang="ru" href="https://docdeskew.com/pdf/crop/?lang=ru">
+  <link rel="alternate" hreflang="ar" href="https://docdeskew.com/pdf/crop/?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://docdeskew.com/pdf/crop/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DocDeskew">
+  <meta property="og:url" content="https://docdeskew.com/pdf/crop/">
+  <meta property="og:title" content="Crop PDF Online – Automatically Remove PDF Margins | DocDeskew">
+  <meta property="og:description" content="Trim white or black margins from scanned PDFs, adjust the crop box and choose all, odd or even pages. Preserve selectable text and original image quality.">
+  <meta property="og:image" content="https://docdeskew.com/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Crop PDF Online – Automatically Remove PDF Margins | DocDeskew">
+  <meta name="twitter:description" content="Trim white or black margins from scanned PDFs, adjust the crop box and choose all, odd or even pages. Preserve selectable text and original image quality.">
+  <meta name="twitter:image" content="https://docdeskew.com/logo.png">
+  <script>// GitHub Pages serves the same HTML for all ?lang= variants. Emit a single
+// canonical from the registered URLs, independent of cookies or browser locale.
+(() => {
+  const variants = new Map(Array.from(
+    document.querySelectorAll('link[hreflang]'),
+    link => [link.hreflang.toLowerCase(), link.href]
+  ));
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  const defaultTitle = document.title;
+  const description = document.querySelector('meta[name="description"]');
+  const defaultDescription = description.content;
+
+  function syncUrl() {
+    const requested = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+    canonical.href = variants.get(requested) || variants.get('x-default');
+    document.querySelector('meta[property="og:url"]').content = canonical.href;
+  }
+  syncUrl();
+  document.head.append(canonical);
+
+  window.updatePageMetadata = lang => {
+    syncUrl();
+    const heading = document.querySelector('h1');
+    const intro = heading.nextElementSibling;
+    const guide = document.querySelector('.tool-guide');
+    if (guide) {
+      const translations = JSON.parse(guide.querySelector('script').textContent);
+      const [title, text] = translations[lang] || translations.en;
+      guide.querySelector('h2').textContent = title;
+      guide.querySelector('p').textContent = text;
+    }
+    document.title = lang === 'en' ? defaultTitle : heading.textContent.trim() + ' | DocDeskew';
+    description.content = lang !== 'en' && intro?.matches('p') ? intro.textContent.trim() : defaultDescription;
+    for (const meta of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) {
+      meta.content = document.title;
+    }
+    for (const meta of document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]')) {
+      meta.content = description.content;
+    }
+    for (const link of document.querySelectorAll('a.tool-card, .tool-guide a, a[data-i18n="nav.home"], a.brand')) {
+      const target = new URL(link.href);
+      if (lang === 'en') target.searchParams.delete('lang');
+      else target.searchParams.set('lang', lang);
+      link.setAttribute('href', target.pathname + target.search + target.hash);
+    }
+  };
+})();
+</script>
+  <link rel="stylesheet" href="/shared/app.css">
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="/apps/pdf/pdf-deskew/app.css">
+  <link rel="stylesheet" href="/apps/pdf/pdf-crop/app.css">
+</head>
+<body>
+  <header class="privacy-banner">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.png" alt="">DocDeskew</a>
+    <div class="header-controls top-actions">
+      <label class="visually-hidden" for="languageSelect" data-i18n="compress.language">Language</label>
+      <select id="languageSelect" class="lang-select">
+        <option value="en" lang="en">English</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="zh-hans" lang="zh-Hans">简体中文</option>
+        <option value="zh-hant" lang="zh-Hant">繁體中文</option>
+        <option value="es" lang="es">Español</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="ru" lang="ru">Русский</option>
+        <option value="ar" lang="ar">العربية</option>
+      </select>
+      <a href="/privacy.html" class="privacy-link" data-i18n="compress.privacy">Privacy</a>
+    </div>
+  </header>
+  <main>
+    <h1 data-i18n="pdfCrop.title">Crop PDF Online</h1>
+    <p class="intro" data-i18n="pdfCrop.desc">Automatically remove margins from PDF pages, adjust the crop box and download a sharp, searchable PDF. Your file stays in your browser.</p>
+
+    <div class="panel">
+      <div id="picker">
+        <input type="file" id="pdfInput" accept=".pdf,application/pdf" class="visually-hidden" disabled>
+        <label id="dropZone" for="pdfInput">
+          <span class="example" aria-hidden="true">
+            <span class="sheet"></span><span class="arrow">→</span><span class="sheet trimmed"></span>
+          </span>
+          <span class="btn primary" data-i18n="pdfCrop.choose">Choose PDF</span>
+          <span data-i18n="pdfimage.upload.hint">Drag &amp; drop or click to select</span>
+        </label>
+      </div>
+      <div id="session" hidden>
+        <div class="row">
+          <p id="status" role="status"></p>
+          <button id="clear" data-i18n="pdfimage.action.clear">Clear</button>
+        </div>
+        <progress id="progress" hidden></progress>
+        <fieldset id="editor" hidden>
+          <div>
+            <div class="navigation">
+              <button id="previous" aria-label="Previous page">‹</button>
+              <select id="pages" aria-label="Page"></select>
+              <button id="next" aria-label="Next page">›</button>
+            </div>
+            <div class="stage">
+              <div id="sheet" dir="ltr">
+                <canvas id="preview"></canvas>
+                <div id="resultBox" aria-hidden="true"></div>
+                <div id="cropBox" aria-hidden="true">
+                  <i data-edge="tl"></i><i data-edge="tr"></i>
+                  <i data-edge="bl"></i><i data-edge="br"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="adjustments">
+            <label for="scope" data-i18n="pdfCrop.scope">Crop pages</label>
+            <select id="scope">
+              <option value="all" data-i18n="pdfCrop.all">All pages</option>
+              <option value="current" data-i18n="pdfCrop.current">Current page</option>
+              <option value="odd" data-i18n="pdfCrop.odd">Odd pages</option>
+              <option value="even" data-i18n="pdfCrop.even">Even pages</option>
+            </select>
+            <label for="margin" data-i18n="pdfCrop.margin">Keep margin (mm)</label>
+            <input id="margin" type="number" min="0" max="100" step="any" value="3">
+            <p id="detection" role="status"></p>
+            <div class="row">
+              <button id="auto" data-i18n="pdfCrop.auto">Restore auto</button>
+              <button id="reset" data-i18n="pdfCrop.reset">Full page</button>
+            </div>
+            <p class="edge-help" data-i18n="pdfCrop.edges">Trim from each edge (mm)</p>
+            <div class="edge-inputs">
+              <label><span data-i18n="pdfCrop.top">Top</span><input id="trimTop" type="number" min="0" step="any"></label>
+              <label><span data-i18n="pdfCrop.bottom">Bottom</span><input id="trimBottom" type="number" min="0" step="any"></label>
+              <label><span data-i18n="pdfCrop.left">Left</span><input id="trimLeft" type="number" min="0" step="any"></label>
+              <label><span data-i18n="pdfCrop.right">Right</span><input id="trimRight" type="number" min="0" step="any"></label>
+            </div>
+            <p id="scopeStatus" role="status"></p>
+            <button class="btn primary" id="export" data-i18n="straight.export">Download PDF</button>
+          </div>
+        </fieldset>
+      </div>
+      <p id="error" role="alert"></p>
+    </div>
+    <aside class="tool-guide">
+      <h2>How to crop white margins from a PDF</h2>
+      <p>Choose a PDF to detect the content on each page. Drag the crop box or enter the trim for each edge, then set the margin to keep. Crop the current page, all pages, or just odd or even pages. Download with the original text and images. Cropping hides content outside the boundary.</p>
+      <div><a href="/pdf/deskew/" data-i18n="straight.title">Deskew PDF Online</a> <a href="/pdf/split/" data-i18n="tool.pdfSplit.title">Split PDFs</a> <a href="/deskew/" data-i18n="tool.deskew.title">Deskew Document Photos</a></div>
+      <script type="application/json">{"en": ["How to crop white margins from a PDF", "Choose a PDF to detect the content on each page. Drag the crop box or enter the trim for each edge, then set the margin to keep. Crop the current page, all pages, or just odd or even pages. Download with the original text and images. Cropping hides content outside the boundary."], "ja": ["PDF の余白を切り抜く方法", "PDF を選ぶとページごとに内容を検出します。枠の位置と残す余白を調整し、現在のページ、すべて、奇数、偶数から選びます。文字や画像を保ったまま保存できます。枠外の内容は非表示になります。"], "zh-hans": ["如何自动去除 PDF 白边和黑边？", "选择 PDF 后，工具逐页识别内容区域。拖动裁剪框或输入各边裁剪量，设置保留边距，再选当前页、全部页面、奇数页或偶数页。下载时保留原有文字和图像。框外内容会被隐藏。"], "zh-hant": ["如何自動去除 PDF 白邊和黑邊？", "選擇 PDF 後，工具逐頁辨識內容。拖曳裁切框或輸入各邊裁切量，設定保留邊距，再選目前頁面、所有頁面、奇數頁或偶數頁。下載時保留原有文字和圖像。框外內容會隱藏。"], "es": ["Cómo quitar los márgenes de un PDF", "Elige un PDF para detectar el contenido de cada página. Ajusta el marco y el margen. Aplica el recorte a la página actual, a todas, o a las pares o impares. El texto y las imágenes se conservan. El contenido fuera del marco queda oculto."], "ko": ["PDF 여백을 자르는 방법", "PDF를 선택하면 페이지별로 내용 영역을 찾습니다. 자르기 영역과 여백을 조절하고 현재, 전체, 홀수 또는 짝수 페이지에 적용하세요. 문자와 이미지가 유지됩니다. 영역 밖의 내용은 숨겨집니다."], "ru": ["Как обрезать поля PDF", "Выберите PDF, чтобы определить содержимое каждой страницы. Настройте рамку и поля. Обрежьте текущую, все, нечётные или чётные страницы. Текст и изображения сохраняются. Содержимое за рамкой скрывается."], "ar": ["كيفية إزالة الهوامش من ملف PDF", "اختر الملف لاكتشاف محتوى كل صفحة. عدّل الإطار والهامش، ثم اختر الصفحة الحالية أو كل الصفحات أو الفردية أو الزوجية. يبقى النص والصور بجودتها الأصلية. يُخفى المحتوى خارج الإطار."]}</script>
+    </aside>
+  </main>
+  <script src="/assets/pdf.min.js"></script>
+  <script src="/assets/pdf-lib.min.js"></script>
+  <script src="/assets/common.packed.js"></script>
+  <script src="/assets/pdf-crop.packed.js"></script>
+</body>
+</html>

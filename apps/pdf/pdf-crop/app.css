@@ -1,0 +1,20 @@
+.trimmed { transform: scale(.78); border: 2px solid var(--theme-accent); }
+#sheet { position: relative; width: calc(var(--preview-height, 60vh) * var(--preview-aspect)); max-width: 100%; overflow: hidden; }
+#preview { display: block; width: 100%; max-height: none; }
+#resultBox, #cropBox { position: absolute; }
+#resultBox { box-shadow: 0 0 0 150vmax #19294394; pointer-events: none; }
+#cropBox { border: 2px dashed #3158ed; cursor: move; touch-action: none; }
+#cropBox i { position: absolute; width: 26px; height: 26px; display: grid; place-items: center; }
+#cropBox i::after { content: ''; width: 10px; height: 10px; background: white; border: 2px solid #3158ed; border-radius: 50%; }
+[data-edge="tl"] { inset: -9px auto auto -9px; cursor: nwse-resize; }
+[data-edge="tr"] { inset: -9px -9px auto auto; cursor: nesw-resize; }
+[data-edge="bl"] { inset: auto auto -9px -9px; cursor: nesw-resize; }
+[data-edge="br"] { inset: auto -9px -9px auto; cursor: nwse-resize; }
+.adjustments > select, .adjustments > input { display: block; width: 100%; margin: .35rem 0 1rem; }
+.adjustments input { width: 100%; min-width: 0; min-height: 44px; font: inherit; padding: .4rem .6rem; border-radius: .55rem; border: 1px solid #bdcbe0; }
+.edge-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.edge-inputs span { display: block; margin-bottom: .2rem; }
+.edge-help, #scopeStatus { color: var(--theme-muted); margin-bottom: .55rem; }
+#scopeStatus:empty { display: none; }
+#export { margin-bottom: 0; }
+@media (max-width: 720px) { #sheet { --preview-height: 42vh; } }
