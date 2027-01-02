@@ -1,0 +1,21 @@
+#photo:focus-visible + label, #stage:focus-within { outline: 3px solid var(--theme-accent); outline-offset: 3px; }
+#dropZone img { max-width: 100%; height: auto; border-radius: .8rem; }
+#stage { position: relative; margin: 1rem auto; overflow: hidden; border-radius: .6rem; }
+#stage canvas { display: block; width: 100%; height: auto; max-height: none; box-shadow: none; }
+.before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
+#stage span { position: absolute; top: .65rem; padding: .25rem .6rem; background: #132145cf; border-radius: .45rem; color: white; font-size: .85rem; }
+.left { left: .65rem; }
+.right { right: .65rem; }
+#stage i, #stage::after { position: absolute; left: var(--cut); transform: translate(-50%,-50%); top: 50%; background: white; pointer-events: none; box-shadow: 0 1px 7px #10235066; }
+#stage::after { content: ''; width: 2px; height: 100%; }
+#stage i { z-index: 1; border-radius: 50%; width: 40px; line-height: 40px; text-align: center; font: bold 22px/40px system-ui; color: var(--theme-accent); }
+#split { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.actions { justify-content: center; }
+#zoom { margin-inline-end: auto; }
+@media (max-width: 650px) {
+  #zoom { width: 100%; text-align: center; }
+  .actions button { flex: 1; padding-inline: .5rem; }
+}
+
+#stage.detail canvas { transform: scale(3); }
+#zoom[aria-pressed=true] { background: var(--theme-accent-soft); border-color: var(--theme-accent); }

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Image Upscaler – Enlarge Photos 2× Online for Free | DocDeskew</title>
+  <meta name="description" content="Enlarge a photo 2× with AI in your browser. Compare the original and download a PNG or JPEG without uploading your photo.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="alternate" hreflang="en" href="https://docdeskew.com/image/upscale/?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://docdeskew.com/image/upscale/?lang=ja">
+  <link rel="alternate" hreflang="zh-Hans" href="https://docdeskew.com/image/upscale/?lang=zh-hans">
+  <link rel="alternate" hreflang="zh-Hant" href="https://docdeskew.com/image/upscale/?lang=zh-hant">
+  <link rel="alternate" hreflang="es" href="https://docdeskew.com/image/upscale/?lang=es">
+  <link rel="alternate" hreflang="ko" href="https://docdeskew.com/image/upscale/?lang=ko">
+  <link rel="alternate" hreflang="ru" href="https://docdeskew.com/image/upscale/?lang=ru">
+  <link rel="alternate" hreflang="ar" href="https://docdeskew.com/image/upscale/?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://docdeskew.com/image/upscale/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DocDeskew">
+  <meta property="og:url" content="https://docdeskew.com/image/upscale/">
+  <meta property="og:title" content="AI Image Upscaler – Enlarge Photos 2× Online for Free | DocDeskew">
+  <meta property="og:description" content="Enlarge a photo 2× with AI in your browser. Compare the original and download a PNG or JPEG without uploading your photo.">
+  <meta property="og:image" content="https://docdeskew.com/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI Image Upscaler – Enlarge Photos 2× Online for Free | DocDeskew">
+  <meta name="twitter:description" content="Enlarge a photo 2× with AI in your browser. Compare the original and download a PNG or JPEG without uploading your photo.">
+  <meta name="twitter:image" content="https://docdeskew.com/logo.png">
+  <script>// GitHub Pages serves the same HTML for all ?lang= variants. Emit a single
+// canonical from the registered URLs, independent of cookies or browser locale.
+(() => {
+  const variants = new Map(Array.from(
+    document.querySelectorAll('link[hreflang]'),
+    link => [link.hreflang.toLowerCase(), link.href]
+  ));
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  const defaultTitle = document.title;
+  const description = document.querySelector('meta[name="description"]');
+  const defaultDescription = description.content;
+
+  function syncUrl() {
+    const requested = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+    canonical.href = variants.get(requested) || variants.get('x-default');
+    document.querySelector('meta[property="og:url"]').content = canonical.href;
+  }
+  syncUrl();
+  document.head.append(canonical);
+
+  window.updatePageMetadata = lang => {
+    syncUrl();
+    const heading = document.querySelector('h1');
+    const intro = heading.nextElementSibling;
+    const guide = document.querySelector('.tool-guide');
+    if (guide) {
+      const translations = JSON.parse(guide.querySelector('script').textContent);
+      const [title, text] = translations[lang] || translations.en;
+      guide.querySelector('h2').textContent = title;
+      guide.querySelector('p').textContent = text;
+    }
+    document.title = lang === 'en' ? defaultTitle : heading.textContent.trim() + ' | DocDeskew';
+    description.content = lang !== 'en' && intro?.matches('p') ? intro.textContent.trim() : defaultDescription;
+    for (const meta of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) {
+      meta.content = document.title;
+    }
+    for (const meta of document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]')) {
+      meta.content = description.content;
+    }
+    for (const link of document.querySelectorAll('a.tool-card, .tool-guide a, a[data-i18n="nav.home"], a.brand')) {
+      const target = new URL(link.href);
+      if (lang === 'en') target.searchParams.delete('lang');
+      else target.searchParams.set('lang', lang);
+      link.setAttribute('href', target.pathname + target.search + target.hash);
+    }
+  };
+})();
+</script>
+  <link rel="stylesheet" href="/shared/app.css">
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="/apps/pdf/pdf-deskew/app.css">
+  <link rel="stylesheet" href="/apps/image/image-upscale/app.css">
+</head>
+<body>
+  <header class="privacy-banner">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.png" alt="">DocDeskew</a>
+    <div class="header-controls top-actions">
+      <label class="visually-hidden" for="languageSelect" data-i18n="compress.language">Language</label>
+      <select id="languageSelect" class="lang-select">
+        <option value="en" lang="en">English</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="zh-hans" lang="zh-Hans">简体中文</option>
+        <option value="zh-hant" lang="zh-Hant">繁體中文</option>
+        <option value="es" lang="es">Español</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="ru" lang="ru">Русский</option>
+        <option value="ar" lang="ar">العربية</option>
+      </select>
+      <a href="/privacy.html" class="privacy-link" data-i18n="compress.privacy">Privacy</a>
+    </div>
+  </header>
+  <main>
+    <h1 data-i18n="upscale.title">AI Image Upscaler</h1>
+    <p class="intro" data-i18n="upscale.desc">Enlarge a photo 2× with AI in your browser. Compare the original and download a PNG or JPEG without uploading your photo.</p>
+    <div class="panel">
+      <div id="picker">
+        <input class="visually-hidden" type="file" id="photo" accept="image/jpeg,image/png" disabled>
+        <label id="dropZone" for="photo">
+          <img src="/apps/image/image-upscale/demo.svg" width="288" height="162" alt="">
+          <span class="btn primary" data-i18n="compress.choose">Choose an image</span>
+          <span data-i18n="pdfimage.upload.hint">Drag &amp; drop or click to select</span>
+          <small data-i18n="compress.opaqueHint">Transparent areas are filled with white.</small>
+          <small dir="ltr">JPEG / PNG · ≤ 12 MB · ≤ 2 MP · ≤ 4096 × 4096 px</small>
+        </label>
+      </div>
+      <div id="session" hidden>
+        <div class="row">
+          <strong id="status" dir="ltr" role="status"></strong>
+          <button id="clear" data-i18n="pdfimage.action.clear">Clear</button>
+        </div>
+        <progress id="progress" max="1" aria-labelledby="status"></progress>
+        <div id="result" hidden>
+          <div id="stage" dir="ltr">
+            <canvas id="output"></canvas>
+            <div class="before"><canvas id="original"></canvas></div>
+            <span class="left" data-i18n="compress.original">Original</span>
+            <span class="right">AI 2×</span>
+            <i aria-hidden="true">↔</i>
+            <input id="split" type="range" min="0" max="100" value="50" aria-labelledby="compare">
+          </div>
+          <div class="row actions">
+            <button id="zoom" aria-pressed="false"><span id="compare" data-i18n="upscale.compare">Compare detail</span> ⊕</button>
+            <button class="btn primary" id="png"><span data-i18n="pdfimage.results.download">Download</span> PNG</button>
+            <button class="btn primary" id="jpeg"><span data-i18n="pdfimage.results.download">Download</span> JPEG</button>
+          </div>
+        </div>
+      </div>
+      <p id="error" role="alert"></p>
+    </div>
+    <aside class="tool-guide">
+      <h2>How to double a photo’s resolution</h2>
+      <p>Choose a JPEG or PNG. An 800 × 600 photo becomes 1600 × 1200. Drag the divider to inspect edges. AI estimates details, so check small text. Choose PNG for lossless output or JPEG for a smaller file.</p>
+      <div><a href="/image/compress/" data-i18n="compress.title">Image Compressor</a> <a href="/heic/" data-i18n="tool.heic.title">HEIC to JPG</a></div>
+      <script type="application/json">{"en": ["How to double a photo’s resolution", "Choose a JPEG or PNG. An 800 × 600 photo becomes 1600 × 1200. Drag the divider to inspect edges. AI estimates details, so check small text. Choose PNG for lossless output or JPEG for a smaller file."], "ja": ["写真の縦横を 2 倍にする方法", "JPEG または PNG を選ぶと 800 × 600 の写真は 1600 × 1200 になります。境界線を動かして比較します。AI が細部を推定するため、小さな文字は確認してください。無劣化で保存するなら PNG、容量を抑えるなら JPEG を選びます。"], "zh-hans": ["怎样将照片放大 2 倍？", "选择 JPEG 或 PNG 照片，800 × 600 的原图会放大到 1600 × 1200。拖动分隔线查看边缘。AI 会推算细节，请核对小字。希望无损保存结果可选 PNG，需要较小文件可选 JPEG。"], "zh-hant": ["如何將照片放大 2 倍？", "選擇 JPEG 或 PNG 照片，800 × 600 的原圖會放大到 1600 × 1200。拖動分隔線查看邊緣。AI 會推算細節，請核對小字。無損儲存請選 PNG，較小的檔案可選 JPEG。"], "es": ["Cómo duplicar la resolución de una foto", "Elige un JPEG o PNG de 800 × 600 para obtener 1600 × 1200. Desliza la línea para comparar. La IA estima los detalles, así que revisa el texto pequeño. Elige PNG sin pérdida o JPEG para reducir el tamaño."], "ko": ["사진 해상도를 두 배로 높이는 방법", "800 × 600 JPEG 또는 PNG를 선택하면 1600 × 1200이 됩니다. 구분선을 움직여 비교하세요. AI가 세부 정보를 추정하므로 작은 글자를 확인하세요. 무손실은 PNG, 작은 파일은 JPEG를 선택하세요."], "ru": ["Как удвоить разрешение фото", "Выберите JPEG или PNG. Фото 800 × 600 станет 1600 × 1200. Переместите разделитель для сравнения. ИИ оценивает детали, поэтому проверьте мелкий текст. Для сохранения без потерь выберите PNG, для меньшего файла — JPEG."], "ar": ["كيف تضاعف دقة الصورة؟", "اختر صورة JPEG أو PNG بحجم 800 × 600 لتحصل على 1600 × 1200. اسحب الفاصل للمقارنة. يقدّر الذكاء الاصطناعي التفاصيل، لذا تحقّق من النصوص الصغيرة. اختر PNG للحفظ دون فقدان الجودة أو JPEG لملف أصغر."]}</script>
+    </aside>
+  </main>
+  <script src="/assets/common.packed.js?v=0af24b24722f564c"></script>
+  <script src="/assets/image-upscale.packed.js?v=7e2c7e43cc7f8231"></script>
+</body>
+</html>

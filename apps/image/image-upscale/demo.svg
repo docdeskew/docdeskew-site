@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 288">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5174d6"/><stop offset=".7" stop-color="#ffd2ad"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+    <clipPath id="half"><path d="M0 0H256V288H0Z"/></clipPath>
+    <g id="view">
+      <path fill="url(#sky)" d="M0 0H512V288H0Z"/>
+      <circle fill="#fff4c8" cx="383" cy="84" r="40"/>
+      <path fill="#8588b9" d="M0 135L78 94 198 176 367 151 452 104 512 136V288H0Z"/>
+      <path fill="#384f90" d="M0 224L107 156 129 160 245 48 278 90 297 94 411 216 512 180V288H0Z"/>
+      <path fill="#fffaf5" d="M157 133L245 48 278 90 297 94 349 150 293 122 286 132 242 91 218 130 217 112Z"/>
+      <path fill="#637ec4" d="M245 82L269 110 261 110 321 194 218 219 245 149 233 157Z"/>
+      <path fill="#244475" d="M0 158L159 215 305 198 512 133V288H0Z"/>
+      <path fill="#142c57" d="M0 189L231 251 403 212 384 212 413 169 405 169 425 134 446 169 437 169 465 207 512 178V288H0Z"/>
+    </g>
+  </defs>
+  <use href="#view"/><g clip-path="url(#half)"><use href="#view" filter="url(#soft)"/></g>
+  <path stroke="white" stroke-width="4" d="M256 0V288"/><circle fill="white" cx="256" cy="144" r="25"/>
+  <path fill="none" stroke="#354bbf" stroke-width="4" d="M250 136l-8 8 8 8m12-16 8 8-8 8"/>
+</svg>
