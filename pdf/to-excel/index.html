@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF to Excel Converter – Free XLSX &amp; CSV, No Upload | DocDeskew</title>
+  <meta name="description" content="Extract tables from text PDFs, edit cells and combine pages. Copy the result or download XLSX or CSV. Your PDF stays in your browser.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="alternate" hreflang="en" href="https://docdeskew.com/pdf/to-excel/?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://docdeskew.com/pdf/to-excel/?lang=ja">
+  <link rel="alternate" hreflang="zh-Hans" href="https://docdeskew.com/pdf/to-excel/?lang=zh-hans">
+  <link rel="alternate" hreflang="zh-Hant" href="https://docdeskew.com/pdf/to-excel/?lang=zh-hant">
+  <link rel="alternate" hreflang="es" href="https://docdeskew.com/pdf/to-excel/?lang=es">
+  <link rel="alternate" hreflang="ko" href="https://docdeskew.com/pdf/to-excel/?lang=ko">
+  <link rel="alternate" hreflang="ru" href="https://docdeskew.com/pdf/to-excel/?lang=ru">
+  <link rel="alternate" hreflang="ar" href="https://docdeskew.com/pdf/to-excel/?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://docdeskew.com/pdf/to-excel/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DocDeskew">
+  <meta property="og:url" content="https://docdeskew.com/pdf/to-excel/">
+  <meta property="og:title" content="PDF to Excel Converter – Free XLSX &amp; CSV, No Upload | DocDeskew">
+  <meta property="og:description" content="Extract tables from text PDFs, edit cells and combine pages. Copy the result or download XLSX or CSV. Your PDF stays in your browser.">
+  <meta property="og:image" content="https://docdeskew.com/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PDF to Excel Converter – Free XLSX &amp; CSV, No Upload | DocDeskew">
+  <meta name="twitter:description" content="Extract tables from text PDFs, edit cells and combine pages. Copy the result or download XLSX or CSV. Your PDF stays in your browser.">
+  <meta name="twitter:image" content="https://docdeskew.com/logo.png">
+  <script>// GitHub Pages serves the same HTML for all ?lang= variants. Emit a single
+// canonical from the registered URLs, independent of cookies or browser locale.
+(() => {
+  const variants = new Map(Array.from(
+    document.querySelectorAll('link[hreflang]'),
+    link => [link.hreflang.toLowerCase(), link.href]
+  ));
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  const defaultTitle = document.title;
+  const description = document.querySelector('meta[name="description"]');
+  const defaultDescription = description.content;
+
+  function syncUrl() {
+    const requested = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+    canonical.href = variants.get(requested) || variants.get('x-default');
+    document.querySelector('meta[property="og:url"]').content = canonical.href;
+  }
+  syncUrl();
+  document.head.append(canonical);
+
+  window.updatePageMetadata = lang => {
+    syncUrl();
+    const heading = document.querySelector('h1');
+    const intro = heading.nextElementSibling;
+    const guide = document.querySelector('.tool-guide');
+    if (guide) {
+      const translations = JSON.parse(guide.querySelector('script').textContent);
+      const [title, text] = translations[lang] || translations.en;
+      guide.querySelector('h2').textContent = title;
+      guide.querySelector('p').textContent = text;
+    }
+    document.title = lang === 'en' ? defaultTitle : heading.textContent.trim() + ' | DocDeskew';
+    description.content = lang !== 'en' && intro?.matches('p') ? intro.textContent.trim() : defaultDescription;
+    for (const meta of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) {
+      meta.content = document.title;
+    }
+    for (const meta of document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]')) {
+      meta.content = description.content;
+    }
+    for (const link of document.querySelectorAll('a.tool-card, .tool-guide a, a[data-i18n="nav.home"], a.brand')) {
+      const target = new URL(link.href);
+      if (lang === 'en') target.searchParams.delete('lang');
+      else target.searchParams.set('lang', lang);
+      link.setAttribute('href', target.pathname + target.search + target.hash);
+    }
+  };
+})();
+</script>
+  <link rel="stylesheet" href="/shared/app.css">
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="/apps/pdf/pdf-deskew/app.css">
+  <link rel="stylesheet" href="/apps/pdf/pdf-to-excel/app.css">
+</head>
+<body>
+  <header class="privacy-banner">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.png" alt="">DocDeskew</a>
+    <div class="header-controls top-actions">
+      <label class="visually-hidden" for="languageSelect" data-i18n="compress.language">Language</label>
+      <select id="languageSelect" class="lang-select">
+        <option value="en" lang="en">English</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="zh-hans" lang="zh-Hans">简体中文</option>
+        <option value="zh-hant" lang="zh-Hant">繁體中文</option>
+        <option value="es" lang="es">Español</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="ru" lang="ru">Русский</option>
+        <option value="ar" lang="ar">العربية</option>
+      </select>
+      <a href="/privacy.html" class="privacy-link" data-i18n="compress.privacy">Privacy</a>
+    </div>
+  </header>
+  <main>
+    <h1 data-i18n="excel.title">PDF to Excel</h1>
+    <p class="intro" data-i18n="excel.desc">Extract tables from text PDFs, edit cells and combine pages. Copy the result or download XLSX or CSV. Your PDF stays in your browser.</p>
+    <div class="panel">
+      <div id="picker">
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" class="visually-hidden" disabled>
+        <label id="dropZone" for="pdfInput">
+          <img width="272" height="153" src="/apps/pdf/pdf-to-excel/demo.svg" alt="">
+          <span class="btn primary" data-i18n="pdfCrop.choose">Choose PDF</span>
+          <span data-i18n="pdfimage.upload.hint">Drag &amp; drop or click to select</span>
+          <small dir="ltr">PDF · ≤ 30 MB · ≤ 100 <span data-i18n="excel.pages">pages</span></small>
+        </label>
+      </div>
+      <div id="session" hidden>
+        <div class="row">
+          <strong id="status" role="status"></strong>
+          <button id="clear" data-i18n="pdfimage.action.clear">Clear</button>
+        </div>
+        <progress id="progress" aria-labelledby="status"></progress>
+        <div id="editor" hidden>
+          <div class="controls">
+            <label><span data-i18n="excel.original">Original</span> <select id="pages"></select></label>
+            <label><span data-i18n="excel.table">Table</span> <select id="tables"></select></label>
+            <button id="auto" data-i18n="excel.auto">Auto detect</button>
+            <label><input type="checkbox" id="include"> <span data-i18n="excel.include">Include in export</span></label>
+          </div>
+          <div class="work">
+            <section>
+              <p id="hint" data-i18n="excel.hint">Drag to select a table. Move blue dividers to adjust columns.</p>
+              <div class="paper">
+                <div id="stage" dir="ltr">
+                  <canvas id="preview"></canvas>
+                  <div id="box" hidden></div>
+                </div>
+              </div>
+              <div class="controls">
+                <button id="add" data-i18n="excel.add">Add column</button>
+                <button id="remove" data-i18n="excel.remove">Remove divider</button>
+                <select id="cut" aria-labelledby="remove"></select>
+              </div>
+            </section>
+            <section>
+              <div class="row result-head">
+                <p id="caption" role="status"></p>
+                <label><input type="checkbox" id="combined"> <span data-i18n="excel.combined">Merged preview</span></label>
+              </div>
+              <div class="grid" dir="ltr"><table id="cells"></table></div>
+              <div class="controls" id="pagination" dir="ltr" hidden>
+                <button id="prev">←</button><span id="range"></span><button id="next">→</button>
+              </div>
+              <div class="controls">
+                <label><input id="merge" type="checkbox" checked> <span data-i18n="excel.merge">Merge tables</span></label>
+                <label><input id="headers" type="checkbox" checked> <span data-i18n="excel.headers">Skip matching headers</span></label>
+              </div>
+            </section>
+          </div>
+          <div class="row footer">
+            <output id="summary"></output>
+            <div class="controls">
+              <button id="copy" data-i18n="excel.copy">Copy</button>
+              <button id="csv"><span data-i18n="pdfimage.results.download">Download</span> CSV</button>
+              <button id="xlsx" class="btn primary"><span data-i18n="pdfimage.results.download">Download</span> XLSX</button>
+            </div>
+          </div>
+          <label id="manual" hidden>
+            <span data-i18n="excel.manual">Copy the selected text and paste it into Excel.</span>
+            <textarea id="clipboard" rows="4" readonly dir="ltr"></textarea>
+          </label>
+        </div>
+      </div>
+      <p id="error" role="alert"></p>
+    </div>
+    <aside class="tool-guide">
+      <h2>How to convert a multi-page PDF to Excel</h2>
+      <p>Choose a PDF with selectable text. Check each table against the original. Drag across a table to select it, then move the blue dividers to fix columns. Merge matching pages and remove repeated headers before downloading. Image-only scans require OCR.</p>
+      <div><a href="/pdf/crop/" data-i18n="pdfCrop.title">Crop PDF Online</a> <a href="/pdf/split/" data-i18n="tool.pdfSplit.title">Split PDFs</a> <a href="/pdf/to-image/" data-i18n="tool.pdfToImage.title">PDF to Image</a></div>
+      <script type="application/json">{"en": ["How to convert a multi-page PDF to Excel", "Choose a PDF with selectable text. Check each table against the original. Drag across a table to select it, then move the blue dividers to fix columns. Merge matching pages and remove repeated headers before downloading. Image-only scans require OCR."], "ja": ["複数ページの PDF を Excel に変換するには", "原本と表を比較し、ドラッグで範囲を選んで青い線で列を調整します。表を結合して重複見出しを除き、保存します。画像のみの PDF には OCR が必要です。"], "zh-hans": ["如何把多页 PDF 合并成一张 Excel 表格？", "选择可选中文字的 PDF，逐页对照原文检查结果。拖动框选表格，移动蓝色分隔线调整列。勾选合并表格和去除重复表头，再下载 Excel。纯图片扫描件需要先做 OCR。"], "zh-hant": ["如何將多頁 PDF 合併成 Excel 表格？", "選擇可選取文字的 PDF，逐頁對照原文。拖曳框選表格，移動藍線調整欄位，合併表格並移除重複標題列後下載。純圖片掃描檔需先做 OCR。"], "es": ["Cómo pasar varias páginas de PDF a Excel", "Selecciona un PDF con texto y compara las tablas con el original. Arrastra para marcar cada tabla y mueve las líneas azules para ajustar las columnas. Combina las tablas y elimina encabezados repetidos. Los escaneos requieren OCR."], "ko": ["여러 페이지의 PDF를 Excel로 변환하는 방법", "텍스트 선택이 가능한 PDF를 열고 원본과 비교하세요. 표를 드래그하여 선택하고 파란 선으로 열을 조정하세요. 표를 합치고 중복 머리글을 제거한 후 저장하세요. 스캔본은 OCR이 필요합니다."], "ru": ["Как перенести несколько страниц PDF в Excel", "Откройте PDF с выделяемым текстом и сверьте таблицы с оригиналом. Выделите область и сдвиньте синие линии для настройки столбцов. Объедините таблицы и удалите повторные заголовки. Для сканов нужен OCR."], "ar": ["كيفية تحويل صفحات PDF إلى جدول Excel واحد", "اختر ملفًا بنص قابل للتحديد وقارن الجداول بالأصل. اسحب لتحديد الجدول وحرّك الخطوط الزرقاء لضبط الأعمدة. ادمج الجداول وأزل العناوين المكررة ثم نزّل الملف. تحتاج الصور الممسوحة إلى OCR."]}</script>
+    </aside>
+  </main>
+  <script type="module" src="/shared/pdf.mjs"></script>
+  <script src="/assets/vendor/sheetjs-0.20.3/xlsx.mini.min.js"></script>
+  <script src="/assets/common.packed.js?v=6210bf5869022950"></script>
+  <script src="/apps/pdf/pdf-to-excel/layout.js"></script>
+  <script src="/assets/pdf-to-excel.packed.js?v=86a2370f2284486e"></script>
+</body>
+</html>
